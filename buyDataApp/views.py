@@ -27,15 +27,19 @@ def whatsAppWebhook(request):
         else:
             return HttpResponse("Forbidden", status=403)
 
-    if request.method == 'POST':
+    if request.method == "POST":
         data = json.loads(request.body)
-        if 'object' in data and 'entry' in data:
-            if data['object'] == "whatsapp_business_account":
+        # print(data)
+        if ('object' in data) and ('entry' in data):
+            # print(data['object'])
+            if data['object'] == 'whatsapp_business_account':
+                # print(data['entry'])
                 try:
                     for entry in data['entry']:
+                        # print(entry)
                         phone_number = entry['changes'][0]['value']['metadata']['display_phone_number']
                         phone_id = entry['changes'][0]['value']['metadata']['phone_number_id']
-                        profile_name = entry['chanfges'][0]['value']['contacts'][0]['profile']['name']
+                        profile_name = entry['changes'][0]['value']['contacts'][0]['profile']['name']
                         whatsapp_id = entry['changes'][0]['value']['contacts'][0]['wa_id']
                         from_id = entry['changes'][0]['value']['messages'][0]['from']
                         message_id = entry['changes'][0]['value']['messages'][0]['id']
@@ -44,7 +48,9 @@ def whatsAppWebhook(request):
 
                         phone_number_to = "2348102778677"
                         message = f"RE: {text} was recieved.."
-                        sendWhatsAppMessage(phone_number_to, message)
+                        print(text)
+                        ans = sendWhatsAppMessage(phone_number_to, message)
+                        print(ans)
                 except:
                     pass
 
