@@ -1,6 +1,7 @@
 from django.conf import settings
 import requests
-
+import uuid
+from .models import UserSessionData
 # settings.configure()
 
 
@@ -21,9 +22,42 @@ def sendWhatsAppMessage(phone_number, message):
     return ans
 
 
+def verify_payment(user):
+    order_id = uuid.uuid1()
+    user_session = UserSessionData.objects.get(session_id=user)
+    user_session.order_id = order_id
+    user_session.save()
+    message = f"We've recieved your payment and your order has been dispatched successfully. Your order reference number is [{order_id}]."
+    return message
+
+
+def verify_send_order():
+    message = f"[amount] data has been delivered successfully to [number] Dial * 461 * 4 # to check data balance."
+    return message
+
 # phone_number = "2348102778677"
 # message = "hello this is a test message!!!"
 
 # sendWhatsAppMessage(phone_number, message)
 
 # Token - jauro
+
+
+# if '1' in text and 'Buy DATA' in session['menu_1']: #and previous_state == '1':
+#                             message = f"Select the Networks:\n[1] AIRTEL \n[2] MTN \n[3] GLO \n[4] 9MOBILE \n\nReply with a number of the network. 1, 2 or 3."
+#                             sendWhatsAppMessage(from_id, message)
+#                             session['menu_2'] = message
+#                             previous_state = '2'
+#                         if '1' in text and 'AIRTEL' in session['menu_2']:
+#                             message = f"Select the Data Type You want to buy:\n[1] SME \n[2] CORPORATE GIFTING \n[3] GIFTING \n\n Reply with a number."
+#                             sendWhatsAppMessage(from_id, message)
+#                             session['menu_3'] = message
+
+#                         print(session)
+#                         # if
+
+
+#                         # message = f"RE: {text} was recieved.."
+#                         # print(text)
+#                         # ans = sendWhatsAppMessage(from_id, message)
+#                         print(ans)

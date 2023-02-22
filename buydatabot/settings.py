@@ -34,7 +34,7 @@ ALLOWED_HOSTS = ["*"]
 INSTALLED_APPS = [
     # User Apps
     'buyDataApp',
-    #Admin Apps
+    # Admin Apps
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -131,4 +131,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 WHATSAPP_URL = 'https://graph.facebook.com/v15.0/100753659532289/messages'
-WHATSAPP_TOKEN = 'Bearer EAATP7JhXw68BAICP3avhHebXZB2VSYQfoFCBdvaiPhmGL53qO6bPzkctptkHH3oSG0LTHFEndRUDMK6cbanSzvc5DBroZBiYAhbgSZCZB8gZAy5k7oQ3ZBblmwZB6BfMWO5JyKE7LXW6r7T26925zdvkHuGOzQKjwHWDlBCTd73syzgTXhUPRt9ZAufM7yEmsInxQanoQz5JxwZDZD'
+WHATSAPP_TOKEN = 'Bearer EAATP7JhXw68BAB1XbsU9ZBGPTTZAlcS2u0fGGYM4d9ZCGe1QpBJAHmWUl6ZCuXv5Onpqh6HSlY7aCwChwMEbcKw78TbkhAGif6yMDZBL0i9LyBCV4qhClEZBKDNEiUteZAHt9oSoZCmZC9rZBHNxZCr2uC1Tb2ZCdr48K4T2ZAIRwlSshyZAfv0c5rr1oQIpAmEm8P1vTVefSJ1rZBt0wZDZD'

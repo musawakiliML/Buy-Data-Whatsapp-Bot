@@ -4,13 +4,15 @@ from django.http import JsonResponse, HttpResponse
 import json
 import random
 
+from .models import *
 from .functions import *
 from .messages import *
 # Create your views here.
 
-session = {}
 
 def home(request):
+    session = UserSessionData.objects.all()
+    session.delete()
     context = {
 
     }
@@ -31,6 +33,7 @@ def whatsAppWebhook(request):
             return HttpResponse("Forbidden", status=403)
 
     if request.method == "POST":
+        
         data = json.loads(request.body)
         # print(data)
         if ('object' in data) and ('entry' in data):
@@ -54,30 +57,121 @@ def whatsAppWebhook(request):
                         quit_bot = ['q', 'Q', 'Quit', 'quit', 'QUIT']
                         opening_msg = random.choice(opening).upper()
                         if text in opening:
+                            # Initialize Database and start a session
+                            user_session = UserSessionData(session_id = from_id, username = profile_name, entry_message = text)
+                            user_session.save()
                             message = bot_opening_response(opening_msg, profile_name)
-                            session['menu_1'] = message
+                            #session['menu_1'] = message
                             # print(message)
-                            check = sendWhatsAppMessage(from_id, message)
+                            sendWhatsAppMessage(from_id, message)
                             # print(check)
-                            previous_state = "1"
-                        if '1' in text and 'Buy DATA' in session['menu_1']: #and previous_state == '1':
-                            message = f"Select the Networks:\n[1] AIRTEL \n[2] MTN \n[3] GLO \n[4] 9MOBILE \n\nReply with a number of the network. 1, 2 or 3."
-                            sendWhatsAppMessage(from_id, message)
-                            session['menu_2'] = message
-                            previous_state = '2'
-                        if '1' in text and 'AIRTEL' in session['menu_2']:
-                            message = f"Select the Data Type You want to buy:\n[1] SME \n[2] CORPORATE GIFTING \n[3] GIFTING \n\n Reply with a number."
-                            sendWhatsAppMessage(from_id, message)
-                            session['menu_3'] = message
-                        
-                        print(session)                        
-                        # if 
+                        if text:
+                            # Get User Session
+                            session = UserSessionData.objects.get(session_id = from_id)
+                            last_input = UserSessionData.objects.filter(last_input__icontains="1")
+                            if "1" in text and not last_input:
+                                session.user_input_1 = text
+                                session.save()
+                                message = menu_1()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                                
+                            elif "1" in text and session.last_input == "1" and "Networks" in session.last_menu:
+                                session.user_input_2 = text
+                                session.save()
+                                message = menu_4()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.networks = "Airtel"
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
                             
+                            elif "1" in text and session.last_input == "1" and "Data Type" in session.last_menu:
+                                session.user_input_3 = text
+                                session.save()
+                                message = menu_5()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
                             
-                        # message = f"RE: {text} was recieved.."
-                        # print(text)
-                        # ans = sendWhatsAppMessage(from_id, message)
-                        # print(ans)
+                            elif "1" in text and session.last_input == "1" and "Data amount" in session.last_menu:
+                                session.user_input_4 = text
+                                session.save()
+                                message = menu_6()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.amount = "N200"
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            elif session.last_input == "1" and "mobile number" in session.last_menu:
+                                session.user_input_number = text
+                                session.save()
+                                
+                                if not session.user_input_number.isdigit():
+                                    message = "Please input a mobile number:"
+                                    sendWhatsAppMessage(from_id, message)
+                                elif len(session.user_input_number) < 11:
+                                    #print("hey")
+                                    message = "Please input a mobile number with 11 digits"
+                                    sendWhatsAppMessage(from_id, message)
+                                else:
+                                    message = menu_7()
+                                    sendWhatsAppMessage(from_id, message)
+                
+                                    session.last_input = text
+                                    session.last_menu = message
+                                    session.save()
+                                    
+                            elif session.user_input_number and "choose payment mode" in session.last_menu:
+                                session.user_input_5 = text
+                                session.save()
+                                if text == "1":
+                                    session.payment_mode = "Bank account transfer"
+                                else:
+                                    session.payment_mode = "MTN airtime transfer"
+                                    
+                                message = menu_8(session.networks, session.amount, session.user_input_number, session.payment_mode)
+                                sendWhatsAppMessage(from_id, message)
+                                    
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            
+                            elif session.user_input_5 == "1" and "preferred payment mode" in session.last_menu:
+                                session.user_input_6 = text
+                                session.save()
+                                
+                                message =  menu_9(session.amount)
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.last_input = text 
+                                session.last_menu = message
+                                session.save()
+                                
+                                while True:
+                                    payment_message = verify_payment(from_id)
+                                    order_message = verify_send_order()
+                                    
+                                    sendWhatsAppMessage(from_id, payment_message)
+                                    sendWhatsAppMessage(from_id, order_message)
+                                    
+                                    break
+                                
+                            #elif session.last_input == "yes" and "Account number" in session.last_menu:
+                                
+                                pass      
+                                
                 except:
                     pass
 

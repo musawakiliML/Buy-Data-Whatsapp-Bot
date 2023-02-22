@@ -26,7 +26,7 @@ Start
     [2] CORPORATE GIFTING
     [3] GIFTING
     **User**: 1
-    **Bot**: Please select the amount you wish to buy.
+    **Bot**: Please select the Data amount you wish to buy.
     [1] 500MB N200 30 days validity
     [2] 1GB N300 30 days validity
     [3] 2GB N600 30 days validity
