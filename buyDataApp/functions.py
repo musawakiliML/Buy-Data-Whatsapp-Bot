@@ -5,6 +5,7 @@ from .models import UserSessionData
 # settings.configure()
 
 
+
 def sendWhatsAppMessage(phone_number, message):
     headers = {"Authorization": settings.WHATSAPP_TOKEN}
     payload = {
@@ -27,13 +28,16 @@ def verify_payment(user):
     user_session = UserSessionData.objects.get(session_id=user)
     user_session.order_id = order_id
     user_session.save()
+
     message = f"We've recieved your payment and your order has been dispatched successfully. Your order reference number is [{order_id}]."
+
     return message
 
 
 def verify_send_order():
     message = f"[amount] data has been delivered successfully to [number] Dial * 461 * 4 # to check data balance."
     return message
+
 
 # phone_number = "2348102778677"
 # message = "hello this is a test message!!!"
