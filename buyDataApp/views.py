@@ -8,6 +8,7 @@ from .models import *
 from .functions import *
 from .messages import *
 from .wallet_funcs import *
+from .data_funcs import *
 # Create your views here.
 
 
@@ -169,14 +170,35 @@ def whatsAppWebhook(request):
                                 
                                 while True:
                                     transaction_status = check_transaction_status(transactionReference)
-                                    print(transaction_status['message'])
+                                    #print(transaction_status['message'])
                                     
                                     if transaction_status['message'] == "Successfull":
                                         payment_message = verify_payment(from_id)
-                                        order_message = verify_send_order()
-                                    
+                                        order_message = verify_send_order(session.user_input_2, session.amount, session.user_input_number)
+                                        
+                                        if session.user_input_2 == "1":
+                                            network_id = 4
+                                        elif session.user_input_2 == "2":
+                                            network_id = 1
+                                        elif session.user_input_2 == "3":
+                                            network_id = 2
+                                        elif session.user_input_2 == "4":
+                                            network_id = 3
+                                        
+                                        
+                                        if session.user_input_3 == "1":
+                                            if session.user_input_4 == "1":
+                                                plan_id = 215
+                                                
                                         sendWhatsAppMessage(from_id, payment_message)
-                                        sendWhatsAppMessage(from_id, order_message)
+                                                
+                                        buy_data_response = buy_data(network_id, session.user_input_number, plan_id)
+                                        
+                                        if "error" in buy_data_response.keys():
+                                            message = f"Error Pls send a message to us @ 09012345678. To Solve your issue."
+                                        elif buy_data_response['Status'] == "successful":
+                                            sendWhatsAppMessage(from_id, order_message)
+                                            
                                         break
                                     else:
                                         continue     

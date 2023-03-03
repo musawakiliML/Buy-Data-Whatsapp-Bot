@@ -33,8 +33,15 @@ def verify_payment(user):
 
     return message
 
-def verify_send_order():
-    message = f"[amount] data has been delivered successfully to [number] Dial * 461 * 4 # to check data balance."
+def verify_send_order(network_id: str, amount: str, number: str):
+    if network_id == "1":
+        message = f"N{amount} data has been delivered successfully to {number}\n Dial *140# to check data balance."
+    elif network_id == "2":
+        message = f"N{amount} data has been delivered successfully to {number}\n Dial *461*4# to check SME data balance or *131*4# or *460*260# to check Gifting data balance."
+    elif network_id == "3":
+        message = f"N{amount} data has been delivered successfully to {number}\n Dial *127*0# to check data balance."
+    elif network_id == "4":
+        message = f"N{amount} data has been delivered successfully to {number}\n Dial *228# to check data balance."
     
     return message
 

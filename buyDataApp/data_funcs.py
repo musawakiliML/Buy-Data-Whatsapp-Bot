@@ -23,11 +23,18 @@ def buy_data(network_id, phone_number, plan_id):
 
     response = requests.request("POST", url, headers=headers, data=payload)
 
-    print(response.text)
+    #print(response.text)
+    return response.text
  
-#{"error":["SME Data not available on this network currently"]}
+error = {"error":["SME Data not available on this network currently"]}
 
-#{"id":430375,"network":4,"ident":"18202773216698b14a","balance_before":"5018.5999999999985","balance_after":"4853.5999999999985","mobile_number":"09124169689","plan":215,"Status":"successful","plan_network":"AIRTEL","plan_name":"500.0MB","plan_amount":"165.0","create_date":"2023-03-03T21:21:53.029270+01:00","Ported_number":true}
+success = {"id":430375,"network":4,"ident":"18202773216698b14a","balance_before":"5018.5999999999985","balance_after":"4853.5999999999985","mobile_number":"09124169689","plan":215,"Status":"successful","plan_network":"AIRTEL","plan_name":"500.0MB","plan_amount":"165.0","create_date":"2023-03-03T21:21:53.029270+01:00","Ported_number":True}
 
-buy_data(4,"09124169689", 215)
+if "error" in error.keys():
+    pass
+if success['Status'] == "successful":
+    print("Great")
+
+
+#test = buy_data(4,"09124169689", 215)
 
