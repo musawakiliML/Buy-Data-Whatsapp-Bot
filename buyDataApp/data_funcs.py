@@ -25,6 +25,9 @@ def buy_data(network_id, phone_number, plan_id):
 
     print(response.text)
  
+#{"error":["SME Data not available on this network currently"]}
 
-buy_data(1,"09095263835", 6)
+#{"id":430375,"network":4,"ident":"18202773216698b14a","balance_before":"5018.5999999999985","balance_after":"4853.5999999999985","mobile_number":"09124169689","plan":215,"Status":"successful","plan_network":"AIRTEL","plan_name":"500.0MB","plan_amount":"165.0","create_date":"2023-03-03T21:21:53.029270+01:00","Ported_number":true}
+
+buy_data(4,"09124169689", 215)
 
