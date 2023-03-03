@@ -1,7 +1,6 @@
-from my_monnify import MonnifyCredential, Monnify
+from .my_monnify import MonnifyCredential, Monnify
 import uuid
 import json
-from uuid import UUID
 
 reserve = Monnify()
 
@@ -15,41 +14,47 @@ merchant_credential = MonnifyCredential(
 
 token = merchant_credential.get_token()
 
-# paymentReference = uuid.uuid1()
-# paymentReference = json.dumps(paymentReference, default=str)
-
-# test_transaction = reserve.one_time_payment(credentials=merchant_credential.credentials(), amount=100.00, customerName="Data Customer", customerEmail="datacustomer@test.com", paymentReference=paymentReference, paymentDescription="Trial Transaction", redirectUrl="", paymentMethods=["ACCOUNT_TRANSFER"])
-
-# if test_transaction['responseMessage'] == "success":
-#     transactionReference = test_transaction['responseBody']['transactionReference']
-#     print (transactionReference)
-
-# test_bank_transfer = reserve.pay_with_bank_transfer(credentials=merchant_credential.credentials(), transactionReference=transactionReference)
-# if test_bank_transfer['responseMessage'] == "success":
-#     bank_details = {
-#         "Account Number": test_bank_transfer['responseBody']['accountNumber'],
-#         "Account Name": test_bank_transfer['responseBody']['accountName'],
-#         "Bank Name": test_bank_transfer['responseBody']['bankName'],
-#         "Amount": test_bank_transfer['responseBody']['amount']
-#     }
-#     print(bank_details)
-
-transactionReference='MNFY|91|20230302165841|000027'
-test_transaction_status = reserve.get_transaction_status(credentials=merchant_credential.credentials(),transactionReference=transactionReference, token=token)
-
-if test_transaction_status['responseMessage'] == "success":
-    if test_transaction_status['responseBody']['paymentStatus'] == 'PAID':
-        data = {
-            "message":"Payment Successfull"
-        }
-        print(data)
-    elif test_transaction_status['responseBody']['paymentStatus'] == 'PENDING':
-        data = {
-            "message": "Payment Pending"
-        }
-        print(data)
+def init_transaction(amount: float):
     
+    paymentReference = uuid.uuid1()
+    paymentReference = json.dumps(paymentReference, default=str)
 
+    transaction = reserve.one_time_payment(credentials=merchant_credential.credentials(), amount=amount, customerName="Jauro Data Customer", customerEmail="datacustomer@jauro.com", paymentReference=paymentReference, paymentDescription="Data Transaction", redirectUrl="", paymentMethods=["ACCOUNT_TRANSFER"])
+
+    if transaction['responseMessage'] == "success":
+        transactionReference = transaction['responseBody']['transactionReference']
+        #print (transactionReference)
+        return transactionReference
+
+def init_bank_transfer(transactionReference: str):
+    
+    bank_transfer = reserve.pay_with_bank_transfer(credentials=merchant_credential.credentials(), transactionReference=transactionReference)
+    if bank_transfer['responseMessage'] == "success":
+        bank_details = {
+            "Account Number": bank_transfer['responseBody']['accountNumber'],
+            "Account Name": bank_transfer['responseBody']['accountName'],
+            "Bank Name": bank_transfer['responseBody']['bankName'],
+            "Amount": bank_transfer['responseBody']['amount']
+        }
+        return bank_details
+
+def check_transaction_status(transactionReference: str):
+    
+    transaction_status = reserve.get_transaction_status(credentials=merchant_credential.credentials(),transactionReference=transactionReference, token=token)
+
+    if transaction_status['responseMessage'] == "success":
+        if transaction_status['responseBody']['paymentStatus'] == 'PAID':
+            data = {
+                "message":"Successfull"
+            }
+            return data
+            #print(data)
+        elif transaction_status['responseBody']['paymentStatus'] == 'PENDING':
+            data = {
+                "message": "Pending"
+            }
+            return data
+            #print(data)
 
 
 

@@ -3,7 +3,7 @@ import requests
 import uuid
 from .models import UserSessionData
 # settings.configure()
-
+from .wallet_funcs import *
 
 
 def sendWhatsAppMessage(phone_number, message):
@@ -33,9 +33,9 @@ def verify_payment(user):
 
     return message
 
-
 def verify_send_order():
     message = f"[amount] data has been delivered successfully to [number] Dial * 461 * 4 # to check data balance."
+    
     return message
 
 

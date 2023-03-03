@@ -20,5 +20,6 @@ class UserSessionData(models.Model):
     order_id = models.CharField(max_length=50, blank=True)
     payment_mode = models.CharField(max_length=50, blank=True)
     
+    
     def __str__(self):
         return self.session_id

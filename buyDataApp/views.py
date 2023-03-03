@@ -7,6 +7,7 @@ import random
 from .models import *
 from .functions import *
 from .messages import *
+from .wallet_funcs import *
 # Create your views here.
 
 
@@ -110,7 +111,7 @@ def whatsAppWebhook(request):
                                 
                                 sendWhatsAppMessage(from_id, message)
                                 
-                                session.amount = "N200"
+                                session.amount = "200"
                                 session.last_input = text
                                 session.last_menu = message
                                 session.save()
@@ -152,7 +153,14 @@ def whatsAppWebhook(request):
                                 session.user_input_6 = text
                                 session.save()
                                 
-                                message =  menu_9(session.amount)
+                                # Initialize Transaction
+                                transactionReference = init_transaction(session.amount)
+                                
+                                # Get Bank Transfer Details
+                                bankTransferDetails = init_bank_transfer(transactionReference)
+                                message = f"Please send [{session.amount}] to:\nAccount number:{bankTransferDetails['Account Number']}\nAccount name:{bankTransferDetails['Account Name']}\nBank name:{'Bank Name'}\nYour request would be processed automatically once we recieved your payment."
+                                #message =  menu_9(session.amount)
+                                
                                 sendWhatsAppMessage(from_id, message)
                                 
                                 session.last_input = text 
@@ -160,18 +168,20 @@ def whatsAppWebhook(request):
                                 session.save()
                                 
                                 while True:
-                                    payment_message = verify_payment(from_id)
-                                    order_message = verify_send_order()
+                                    transaction_status = check_transaction_status(transactionReference)
+                                    print(transaction_status['message'])
                                     
-                                    sendWhatsAppMessage(from_id, payment_message)
-                                    sendWhatsAppMessage(from_id, order_message)
+                                    if transaction_status['message'] == "Successfull":
+                                        payment_message = verify_payment(from_id)
+                                        order_message = verify_send_order()
                                     
-                                    break
+                                        sendWhatsAppMessage(from_id, payment_message)
+                                        sendWhatsAppMessage(from_id, order_message)
+                                        break
+                                    else:
+                                        continue     
                                 
-                            #elif session.last_input == "yes" and "Account number" in session.last_menu:
-                                
-                                pass      
-                                
+                            #elif session.last_input == "yes" and "Account number" in session.last_menu:     
                 except:
                     pass
 
