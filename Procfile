@@ -1,1 +1,0 @@
-web: gunicorn buydatabot.wsgi --timeout 600 --workers 5
