@@ -158,7 +158,7 @@ def whatsAppWebhook(request):
                                 
                                 # Get Bank Transfer Details
                                 bankTransferDetails = init_bank_transfer(transactionReference)
-                                message = f"Please send [{session.amount}] to:\nAccount number:{bankTransferDetails['Account Number']}\nAccount name:{bankTransferDetails['Account Name']}\nBank name:{'Bank Name'}\nYour request would be processed automatically once we recieved your payment."
+                                message = f"Please send [{session.amount}] to:\nAccount number:{bankTransferDetails['Account Number']}\nAccount name:{bankTransferDetails['Account Name']}\nBank name:{bankTransferDetails['Bank Name']}\nYour request would be processed automatically once we recieved your payment."
                                 #message =  menu_9(session.amount)
                                 
                                 sendWhatsAppMessage(from_id, message)
