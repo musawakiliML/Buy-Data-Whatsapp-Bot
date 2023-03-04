@@ -70,7 +70,7 @@ def whatsAppWebhook(request):
                         if text:
                             # Get User Session
                             session = UserSessionData.objects.get(session_id = from_id)
-                            last_input = UserSessionData.objects.filter(last_input__icontains="1")
+                            last_input = ""
                             if "1" in text and not last_input:
                                 session.user_input_1 = text
                                 session.save()
