@@ -1,0 +1,1 @@
+web: gunicorn 'buyDataApp.wsgi' --timeout 600
