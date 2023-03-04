@@ -196,9 +196,8 @@ def whatsAppWebhook(request):
                                         if "error" in buy_data_response.keys():
                                             message = f"Error Pls send a message to us @ 09012345678. To Solve your issue."
                                             sendWhatsAppMessage(from_id, message)
-                                            
-                                        elif buy_data_response['Status'] == "successful":
-                                            sendWhatsAppMessage(from_id, order_message)
+                                    
+                                        sendWhatsAppMessage(from_id, order_message)
                                         
                                         session.delete()     
                                         break
