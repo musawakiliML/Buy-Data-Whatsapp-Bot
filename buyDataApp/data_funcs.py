@@ -20,11 +20,12 @@ def buy_data(network_id, phone_number, plan_id):
     'Authorization': 'Token 2ba81b935e227fccae6ed9ceed3e779a3b199cd5',
     'Content-Type': 'application/json'
     }
-
+    
     response = requests.request("POST", url, headers=headers, data=payload)
 
     #print(response.text)
-    return response.text
+    r_dict = json.loads(response.text)
+    return r_dict
 
 # def buy_data(network_id, phone_number, plan_id):
     
