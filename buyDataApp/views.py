@@ -191,7 +191,10 @@ def whatsAppWebhook(request):
                                                 
                                         sendWhatsAppMessage(from_id, payment_message)
                                                 
-                                        buy_data_response = buy_data(1, session.user_input_number, 6)
+                                        # buy_data_response = buy_data(1, session.user_input_number, 6)
+                                        buy_data_response = buy_data(1, "09124169689", 6)
+                                        
+                                        print(buy_data_response)
                                         
                                         if "error" in buy_data_response.keys():
                                             message = f"Error Pls send a message to us @ 09012345678. To Solve your issue."
@@ -199,6 +202,9 @@ def whatsAppWebhook(request):
                                         elif buy_data_response["Status"] == "successful":
                                     
                                             sendWhatsAppMessage(from_id, order_message)
+                                        elif buy_data_response['Status'] == "failed":
+                                            message = f"Error Pls send a message to us @ 09012345678. To Solve your issue."
+                                            sendWhatsAppMessage(from_id, message)
                                         
                                         session.delete()     
                                         break

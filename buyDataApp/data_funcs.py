@@ -25,6 +25,7 @@ def buy_data(network_id, phone_number, plan_id):
 
     #print(response.text)
     r_dict = json.loads(response.text)
+    
     return r_dict
 
 # def buy_data(network_id, phone_number, plan_id):
@@ -42,5 +43,10 @@ def buy_data(network_id, phone_number, plan_id):
 #     print("Great")
 
 
-#test = buy_data(4,"09124169689", 215)
-
+# test = buy_data(1,"09124169689", 6)
+# if test['Status'] == "failed":
+#     print(test)
+# elif "error" in test.keys():
+#     print("error")
+# if test['Status'] == "successful":
+#     print("successfull")
