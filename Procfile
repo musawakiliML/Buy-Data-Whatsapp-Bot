@@ -1,1 +1,1 @@
-web: gunicorn buyDataApp.wsgi --timeout 600 --workers 5
+web: gunicorn buydatabot.wsgi --timeout 600 --workers 5
