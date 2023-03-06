@@ -192,7 +192,7 @@ def whatsAppWebhook(request):
                                         sendWhatsAppMessage(from_id, payment_message)
                                                 
                                         # buy_data_response = buy_data(1, session.user_input_number, 6)
-                                        buy_data_response = buy_data(1, "09124169689", 6)
+                                        buy_data_response = buy_data(1, session.user_input_number, 6)
                                         
                                         print(buy_data_response)
                                         
