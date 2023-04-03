@@ -96,8 +96,9 @@ def menu_9(amount):
     bot_reply = f"Please send [{amount}] to:\nAccount number: 20002333456\nAccount name: John Doe\nBank name: Kuda Bank\nYour request would be processed automatically once we recieved your payment."
     return bot_reply
 
-def menu_14():
-    pass
+def menu_quit():
+    bot_reply = "Thank You For the using the Bot, See you next time. Just type 'Hey'"
+    return bot_reply
 
 def menu_15():
     pass
