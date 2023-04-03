@@ -126,6 +126,64 @@ def whatsAppWebhook(request):
                                 session.last_input = text
                                 session.last_menu = message
                                 session.save()
+                            elif "2" in text and session.last_input == "2" and "Data Type" in session.last_menu:
+                                session.user_input_3 = text
+                                session.save()
+                                message = menu_mtn_cg()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            
+                            elif "3" in text and session.last_input == "1" and "Networks" in session.last_menu:
+                                session.user_input_2 = text
+                                session.save()
+                                message = menu_4(text)
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.networks = "GLO"
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            
+                            elif "1" in text and session.last_input == "3" and "Data Type" in session.last_menu:
+                                session.user_input_3 = text
+                                session.save()
+                                message = menu_glo_cg()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            
+                            elif "4" in text and session.last_input == "1" and "Networks" in session.last_menu:
+                                session.user_input_2 = text
+                                session.save()
+                                message = menu_4(text)
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.networks = "9MOBILE"
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            
+                            elif "1" in text and session.last_input == "4" and "Data Type" in session.last_menu:
+                                session.user_input_3 = text
+                                session.save()
+                                message = menu_9mobile_sme()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()    
+                            
+                            
                             
                             elif "1" in text and session.last_input == "1" and "Data amount" in session.last_menu:
                                 session.user_input_4 = text
