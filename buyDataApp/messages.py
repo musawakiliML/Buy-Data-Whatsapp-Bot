@@ -35,7 +35,7 @@ def menu_3():
     '''
     pass
 
-def menu_4():
+def menu_4(input):
     '''
     [1] AIRTEL
     [2] MTN
@@ -43,14 +43,40 @@ def menu_4():
     [4] 9MOBILE
         Data Menu
     '''
-    bot_reply = f"Select the Data Type You want to buy:\n[1] SME \n[2] CORPORATE GIFTING \n[3] GIFTING"
+    if input == "1":
+        bot_reply = f"Select the Data Type You want to buy:\n [1] CORPORATE GIFTING"
+    elif input == "2":
+       bot_reply = f"Select the Data Type You want to buy:\n [1] SME \n [2] CORPORATE GIFTING"
+    elif input == "3":
+        bot_reply = f"Select the Data Type You want to buy:\n [1] CORPORATE GIFTING"
+    elif input == "4":
+        bot_reply = f"Select the Data Type You want to buy:\n [1] SME" 
     return bot_reply
 
-def menu_5():
-    '''
-    '''
+def menu_5_airtel_cg():
+    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 100.0 MB ₦70 30 days validity\n[2] 300.0 MB ₦150 30 days validity\n[3] 500.0 MB ₦180 30 days validity\n[4] 1.0 GB ₦300 30 days validity\n[5] 2.0 GB ₦600 30 days validity\n[6] 5.0 GB ₦1400 30 days validity\n[7] 10.0 GB ₦2800 30 days validity\n[8] 15.0 GB ₦3950 30 days validity\n[9] 20.0 GB ₦5300 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
     
-    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 500MB N200 30 days validity\n[2] 1GB N300 30 days validity\n[3] 2GB N600 30 days validity\n[4] 3GB N900 30 days validity\n[5] 5GB N1,500 30 days validity\n[6] 10GB N3,000 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    return bot_reply
+
+def menu_mtn_sme():
+    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 500.0 MB ₦150 30 days validity\n[2] 1.0 GB ₦280 30 days validity\n[3] 2.0 GB ₦550 30 days validity\n[4] 3.0 GB ₦820 30 days validity\n[5] 5.0 GB ₦1300 30 days validity\n[6] 10.0 GB ₦2500 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    
+    return bot_reply
+
+def menu_mtn_cg():
+    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 500.0 MB ₦150 30 days validity\n[2] 1.0 GB ₦280 30 days validity\n[3] 2.0 GB ₦570 30 days validity\n[4] 3.0 GB ₦840 30 days validity\n[5] 5.0 GB ₦1350 30 days validity\n[6] 10.0 GB ₦2500 30 days validity\n[7] 15.0 GB ₦3750 30 days validity\n[8] 20.0 GB ₦5000 30 days validity\n[9] 40.0 GB ₦10000 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    
+    return bot_reply
+
+def menu_glo_cg():
+    
+    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 500.0 MB ₦170 30 days validity\n[2] 1.0 GB ₦300 30 days validity\n[3] 2.0 GB ₦600 30 days validity\n[4] 3.0 GB ₦850 30 days validity\n[5] 5.0 GB ₦1400 30 days validity\n[6] 10.0 GB ₦2750 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    
+    return bot_reply
+
+def menu_9mobile_sme():
+
+    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 1.6 GB ₦650 30 days validity\n[2] 2.3 GB ₦850 30 days validity\n[3] 3.3 GB ₦1250 30 days validity\n[4] 4.7 GB ₦1700 30 days validity\n[5] 4.5 GB ₦1800 30 days validity\n[6] 5.0 GB ₦2200 30 days validity\n[7] 10.0 GB ₦3400 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
     
     return bot_reply
 
@@ -69,18 +95,6 @@ def menu_8(network, amount, phone_number, payment_mode):
 def menu_9(amount):
     bot_reply = f"Please send [{amount}] to:\nAccount number: 20002333456\nAccount name: John Doe\nBank name: Kuda Bank\nYour request would be processed automatically once we recieved your payment."
     return bot_reply
-
-def menu_10():
-    pass
-
-def menu_11():
-    pass
-
-def menu_12():
-    pass
-
-def menu_13():
-    pass
 
 def menu_14():
     pass

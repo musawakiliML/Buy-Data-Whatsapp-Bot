@@ -58,3 +58,56 @@ Start
 
 Session Messages
 template message
+
+
+AIRTEL
+Corporate Gifting
+1. 100.0 MB ₦70 30 days validity 
+2. 300.0 MB ₦150 30 days validity
+3. 500.0 MB ₦180 30 days validity
+4. 1.0 GB ₦300 30 days validity
+5. 2.0 GB ₦600 30 days validity
+6. 5.0 GB ₦1400	30 days validity
+7. 10.0 GB ₦2800 30 days validity
+8. 15.0 GB ₦3950 30 days validity
+9. 20.0 GB ₦5300 30 days validity
+
+
+MTN
+SME
+1.500.0 MB ₦150 30 days validity
+2.1.0 GB ₦280 30 days validity
+3.2.0 GB ₦550 30 days validity
+4.3.0 GB ₦820 30 days validity
+5.5.0 GB ₦1300 30 days validity
+6.10.0 GB ₦2500 30 days validity
+
+Corporate Gifting
+1.500.0 MB ₦150 30 days validity
+2.1.0 GB ₦280 30 days validity
+3.2.0 GB ₦570 30 days validity
+4.3.0 GB ₦840 30 days validity
+5.5.0 GB ₦1350 30 days validity
+6.10.0 GB ₦2500 30 days validity
+7.15.0 GB ₦3750 30 days validity
+8.20.0 GB ₦5000 30 days validity
+9.40.0 GB ₦10000 30 days validity
+
+GLO
+Corporate Gifting
+1. 500.0 MB ₦170 30 days validity
+2. 1.0 GB ₦300 30 days validity
+3. 2.0 GB ₦600 30 days validity
+4. 3.0 GB ₦850	30 days validity
+5. 5.0 GB ₦1400 30 days validity
+6. 10.0 GB ₦2750 30 days validity
+
+9Mobile
+SME
+1.1.6 GB ₦650 30 days validity
+2.2.3 GB ₦850 30 days validity
+3.3.3 GB ₦1250 30 days validity
+4.4.7 GB ₦1700 30 days validity
+5.4.5 GB ₦1800 30 days validity
+6.5.0 GB ₦2200 30 days validity
+7.10.0 GB ₦3400 30 days validity
