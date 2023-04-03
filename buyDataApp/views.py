@@ -84,7 +84,7 @@ def whatsAppWebhook(request):
                             elif "1" in text and session.last_input == "1" and "Networks" in session.last_menu:
                                 session.user_input_2 = text
                                 session.save()
-                                message = menu_4()
+                                message = menu_4(text)
                                 
                                 sendWhatsAppMessage(from_id, message)
                                 
@@ -96,7 +96,30 @@ def whatsAppWebhook(request):
                             elif "1" in text and session.last_input == "1" and "Data Type" in session.last_menu:
                                 session.user_input_3 = text
                                 session.save()
-                                message = menu_5()
+                                message = menu_5_airtel_cg()
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            
+                            elif "2" in text and session.last_input == "1" and "Networks" in session.last_menu:
+                                session.user_input_2 = text
+                                session.save()
+                                message = menu_4(text)
+                                
+                                sendWhatsAppMessage(from_id, message)
+                                
+                                session.networks = "MTN"
+                                session.last_input = text
+                                session.last_menu = message
+                                session.save()
+                            
+                            elif "1" in text and session.last_input == "2" and "Data Type" in session.last_menu:
+                                session.user_input_3 = text
+                                session.save()
+                                message = menu_mtn_sme()
                                 
                                 sendWhatsAppMessage(from_id, message)
                                 
