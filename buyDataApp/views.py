@@ -58,12 +58,12 @@ def whatsAppWebhook(request):
                         opening = ['hi', 'Hi', 'Hello', 'Hello', 'Hey', 'hey']
                         quit_bot = ['q', 'Q', 'Quit', 'quit', 'QUIT']
                         opening_msg = random.choice(opening).upper()
-                            
-                        if text in opening:
-                            # Initialize Database and start a session
+                        if text in quit_bot:
                             check_session = UserSessionData.objects.get(session_id = from_id)
                             if check_session:
-                                user_session.delete()  
+                                user_session.delete()
+                        if text in opening:
+                            # Initialize Database and start a session  
                             user_session = UserSessionData(session_id = from_id, username = profile_name, entry_message = text)
                             user_session.save()
                             message = bot_opening_response(opening_msg, profile_name)
