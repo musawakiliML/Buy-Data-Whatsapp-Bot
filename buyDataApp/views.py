@@ -61,7 +61,7 @@ def whatsAppWebhook(request):
                         if text in quit_bot:
                             check_session = UserSessionData.objects.all()
                             if check_session:
-                                user_session.delete()
+                                check_session.delete()
                             message = menu_quit
                             sendWhatsAppMessage(from_id, message)
                             
