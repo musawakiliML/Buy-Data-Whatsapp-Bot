@@ -60,10 +60,11 @@ def whatsAppWebhook(request):
                         opening_msg = random.choice(opening).upper()
                         if text in quit_bot:
                             check_session = UserSessionData.objects.all()
-                            if check_session:
-                                check_session.delete()
                             message = menu_quit
                             sendWhatsAppMessage(from_id, message)
+                            if check_session:
+                                check_session.delete()
+                            
                             
                         if text in opening:
                             # Initialize Database and start a session  
