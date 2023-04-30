@@ -100,7 +100,7 @@ def menu_quit():
     bot_reply = "Thank You For the using the Bot, See you next time. Just type 'Hey'"
     return bot_reply
 
-def menu_15():
+def menu_15() -> None:
     pass
 
 def menu_16():
