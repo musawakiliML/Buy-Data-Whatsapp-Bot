@@ -11,7 +11,6 @@ from .wallet_funcs import *
 from .data_funcs import *
 # Create your views here.
 
-
 def home(request):
     session = UserSessionData.objects.all()
     session.delete()
@@ -19,7 +18,6 @@ def home(request):
 
     }
     return render(request, 'index.html', context)
-
 
 @csrf_exempt
 def whatsAppWebhook(request):
