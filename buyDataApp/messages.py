@@ -95,7 +95,7 @@ def menu_9(amount):
     return bot_reply
 
 def menu_quit():
-    bot_reply = "Thank You For the using the Bot, See you next time. Just type 'Hey'"
+    bot_reply = "Thank You For the using the Bot, See you next time. Just type 'Hey' To start a conversation."
     return bot_reply
 
 def menu_15() -> None:

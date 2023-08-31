@@ -1,9 +1,12 @@
 from django.conf import settings
+from django.contrib.auth.models import User
 import requests
 import uuid
-from .models import UserSessionData
+import random
+from .models import UserSessionData, UserProfile, DataBundle
 # settings.configure()
 from .wallet_funcs import *
+from .messages import *
 
 
 def sendWhatsAppMessage(phone_number, message):
@@ -44,6 +47,96 @@ def verify_send_order(network_id: str, amount: str, number: str):
         message = f"N{amount} data has been delivered successfully to {number}\n Dial *228# to check data balance."
     
     return message
+
+
+def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
+    # Check if chat session exists
+    try:
+        chat = UserSessionData.objects.get.all(user_profile__phone_number=phonenumber)
+    except:
+        if User.objects.filter(username=phoneid).exists():
+            user = User.objects.get(username=phoneid)
+            user_profile = user.userprofile
+        else:
+            # create a user
+            user = User.objects.create_user(
+                username=phoneid,
+                email="chat@jaurodata.com",
+                password="password",
+                first_name=profilename,)
+            
+            # create profile
+            user_profile = UserProfile.objects.create(
+                user=user,
+                phone_number=phonenumber,
+                phone_id=phoneid,)
+        
+        # create chat session
+        chat = UserSessionData.objects.create(user_profile=user_profile)
+
+        # Welcome Message
+        opening = ['hi', 'Hi', 'Hello', 'Hello', 'Hey', 'hey']
+        quit_bot = ['q', 'Q', 'Quit', 'quit', 'QUIT']
+        opening_msg = random.choice(opening).upper()
+
+        if text in opening:
+            message = bot_opening_response(opening_msg, profilename)
+            sendWhatsAppMessage(phonenumber, message)
+    if chat.user_input_1:
+        if chat.user_input_2:
+            if chat.user_input_3:
+                pass
+            else:
+                
+        else:
+            try:
+                check_type =int(text.replace(' ', ''))
+                if check_type == 1:
+                    chat.user_input_2 = text
+                    chat.save()
+                    message = menu_4(str(1))
+                    sendWhatsAppMessage(phonenumber, message)
+                elif check_type == 2:
+                    chat.user_input_2 = text
+                    chat.save()
+                    message = menu_4(str(2))
+                    sendWhatsAppMessage(phonenumber, message)
+                elif check_type == 3:
+                    chat.user_input_2 = text
+                    chat.save()
+                    message = menu_4(str(3))
+                    sendWhatsAppMessage(phonenumber, message)
+                elif check_type == 4:
+                    chat.user_input_2 = text
+                    chat.save()
+                    message = menu_4(str(4))
+                    sendWhatsAppMessage(phonenumber, message)
+                else:
+                    message = "Try Again! Please Enter a Number:"
+                    sendWhatsAppMessage(phonenumber, message)
+            except:
+                message = "Please Enter a Number:"
+                sendWhatsAppMessage(phonenumber, message)
+    else:
+        chat.user_input_1 = text
+        chat.save()
+        message = menu_1()
+        sendWhatsAppMessage(phonenumber, message)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # phone_number = "2348102778677"

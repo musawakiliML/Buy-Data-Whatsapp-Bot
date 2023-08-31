@@ -56,10 +56,12 @@ def whatsAppWebhook(request):
                         opening = ['hi', 'Hi', 'Hello', 'Hello', 'Hey', 'hey']
                         quit_bot = ['q', 'Q', 'Quit', 'quit', 'QUIT']
                         opening_msg = random.choice(opening).upper()
+                        
                         if text in quit_bot:
                             check_session = UserSessionData.objects.all()
                             message = menu_quit
                             sendWhatsAppMessage(from_id, message)
+
                             if check_session:
                                 check_session.delete()
 
