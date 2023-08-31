@@ -42,39 +42,39 @@ def menu_4(input):
         Data Menu
     '''
     if input == "1":
-        bot_reply = f"Select the Data Type You want to buy:\n [1] CORPORATE GIFTING"
+        bot_reply = f"Select the Data Type You want to buy:\n {emojize(':one:', language='alias')} CORPORATE GIFTING"
     elif input == "2":
-       bot_reply = f"Select the Data Type You want to buy:\n [1] SME \n [2] CORPORATE GIFTING"
+       bot_reply = f"Select the Data Type You want to buy:\n {emojize(':one:', language='alias')} SME \n {emojize(':two:', language='alias')} CORPORATE GIFTING"
     elif input == "3":
-        bot_reply = f"Select the Data Type You want to buy:\n [1] CORPORATE GIFTING"
+        bot_reply = f"Select the Data Type You want to buy:\n {emojize(':one:', language='alias')} CORPORATE GIFTING"
     elif input == "4":
-        bot_reply = f"Select the Data Type You want to buy:\n [1] SME" 
+        bot_reply = f"Select the Data Type You want to buy:\n {emojize(':one:', language='alias')} SME"
     return bot_reply
 
 def menu_5_airtel_cg():
-    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 100.0 MB ₦70 30 days validity\n[2] 300.0 MB ₦150 30 days validity\n[3] 500.0 MB ₦180 30 days validity\n[4] 1.0 GB ₦300 30 days validity\n[5] 2.0 GB ₦600 30 days validity\n[6] 5.0 GB ₦1400 30 days validity\n[7] 10.0 GB ₦2800 30 days validity\n[8] 15.0 GB ₦3950 30 days validity\n[9] 20.0 GB ₦5300 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    bot_reply = f"Please select the Data amount you wish to buy.\n{emojize(':one:', language='alias')} 100.0 MB ₦70 30 days validity\n{emojize(':two:', language='alias')} 300.0 MB ₦150 30 days validity\n{emojize(':three:', language='alias')} 500.0 MB ₦180 30 days validity\n{emojize(':four:', language='alias')} 1.0 GB ₦300 30 days validity\n{emojize(':five:', language='alias')} 2.0 GB ₦600 30 days validity\n{emojize(':six:', language='alias')} 5.0 GB ₦1400 30 days validity\n{emojize(':seven:', language='alias')} 10.0 GB ₦2800 30 days validity\n{emojize(':eight:', language='alias')} 15.0 GB ₦3950 30 days validity\n{emojize(':nine:', language='alias')} 20.0 GB ₦5300 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
     
     return bot_reply
 
 def menu_mtn_sme():
-    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 500.0 MB ₦150 30 days validity\n[2] 1.0 GB ₦280 30 days validity\n[3] 2.0 GB ₦550 30 days validity\n[4] 3.0 GB ₦820 30 days validity\n[5] 5.0 GB ₦1300 30 days validity\n[6] 10.0 GB ₦2500 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    bot_reply = f"Please select the Data amount you wish to buy.\n{emojize(':one:', language='alias')} 500.0 MB ₦150 30 days validity\n{emojize(':two:', language='alias')} 1.0 GB ₦280 30 days validity\n{emojize(':three:', language='alias')} 2.0 GB ₦550 30 days validity\n{emojize(':four:', language='alias')} 3.0 GB ₦820 30 days validity\n{emojize(':five:', language='alias')} 5.0 GB ₦1300 30 days validity\n{emojize(':six:', language='alias')} 10.0 GB ₦2500 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
     
     return bot_reply
 
 def menu_mtn_cg():
-    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 500.0 MB ₦150 30 days validity\n[2] 1.0 GB ₦280 30 days validity\n[3] 2.0 GB ₦570 30 days validity\n[4] 3.0 GB ₦840 30 days validity\n[5] 5.0 GB ₦1350 30 days validity\n[6] 10.0 GB ₦2500 30 days validity\n[7] 15.0 GB ₦3750 30 days validity\n[8] 20.0 GB ₦5000 30 days validity\n[9] 40.0 GB ₦10000 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    bot_reply = f"Please select the Data amount you wish to buy.\n{emojize(':one:', language='alias')} 500.0 MB ₦150 30 days validity\n{emojize(':two:', language='alias')} 1.0 GB ₦280 30 days validity\n{emojize(':three:', language='alias')} 2.0 GB ₦570 30 days validity\n{emojize(':four:', language='alias')} 3.0 GB ₦840 30 days validity\n{emojize(':five:', language='alias')} 5.0 GB ₦1350 30 days validity\n{emojize(':six:', language='alias')} 10.0 GB ₦2500 30 days validity\n{emojize(':seven:', language='alias')} 15.0 GB ₦3750 30 days validity\n{emojize(':eight:', language='alias')} 20.0 GB ₦5000 30 days validity\n{emojize(':nine:', language='alias')} 40.0 GB ₦10000 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
     
     return bot_reply
 
 def menu_glo_cg():
     
-    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 500.0 MB ₦170 30 days validity\n[2] 1.0 GB ₦300 30 days validity\n[3] 2.0 GB ₦600 30 days validity\n[4] 3.0 GB ₦850 30 days validity\n[5] 5.0 GB ₦1400 30 days validity\n[6] 10.0 GB ₦2750 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    bot_reply = f"Please select the Data amount you wish to buy.\n{emojize(':one:', language='alias')} 500.0 MB ₦170 30 days validity\n{emojize(':two:', language='alias')} 1.0 GB ₦300 30 days validity\n{emojize(':three:', language='alias')} 2.0 GB ₦600 30 days validity\n{emojize(':four:', language='alias')} 3.0 GB ₦850 30 days validity\n{emojize(':five:', language='alias')} 5.0 GB ₦1400 30 days validity\n{emojize(':six:', language='alias')} 10.0 GB ₦2750 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
     
     return bot_reply
 
 def menu_9mobile_sme():
 
-    bot_reply = f"Please select the Data amount you wish to buy.\n[1] 1.6 GB ₦650 30 days validity\n[2] 2.3 GB ₦850 30 days validity\n[3] 3.3 GB ₦1250 30 days validity\n[4] 4.7 GB ₦1700 30 days validity\n[5] 4.5 GB ₦1800 30 days validity\n[6] 5.0 GB ₦2200 30 days validity\n[7] 10.0 GB ₦3400 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
+    bot_reply = f"Please select the Data amount you wish to buy.\n{emojize(':one:', language='alias')} 1.6 GB ₦650 30 days validity\n{emojize(':two:', language='alias')} 2.3 GB ₦850 30 days validity\n{emojize(':three:', language='alias')} 3.3 GB ₦1250 30 days validity\n{emojize(':four:', language='alias')} 4.7 GB ₦1700 30 days validity\n{emojize(':five:', language='alias')} 4.5 GB ₦1800 30 days validity\n{emojize(':six:', language='alias')} 5.0 GB ₦2200 30 days validity\n{emojize(':seven:', language='alias')} 10.0 GB ₦3400 30 days validity\nPlease reply with either 1,2,3,4,5 or 6\naccording to the amount you wish to buy."
     
     return bot_reply
 
@@ -83,7 +83,7 @@ def menu_6():
     return bot_reply
 
 def menu_7():
-    bot_reply = f"Please choose payment mode\n[1] Bank account transfer\n[2] MTN airtime transfer\nPlease reply with either 1 or 2 according\nto the payment mode of your preference."
+    bot_reply = f"Please choose payment mode\n{emojize(':one:', language='alias')} Bank account transfer\n{emojize(':two:', language='alias')} MTN airtime transfer\nPlease reply with either 1 or 2 according\nto the payment mode of your preference."
     return bot_reply
 
 def menu_8(network, amount, phone_number, payment_mode):

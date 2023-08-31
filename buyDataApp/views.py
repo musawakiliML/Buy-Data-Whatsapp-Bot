@@ -307,9 +307,8 @@ def whatsAppWebhook(request):
                                         break
                                     else:
                                         continue
-
+                    return HttpResponse("Success", status=200)
                             # elif session.last_input == "yes" and "Account number" in session.last_menu:
                 except:
                     pass
-
         return HttpResponse("Success", status=200)
