@@ -84,10 +84,16 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
             sendWhatsAppMessage(phonenumber, message)
     if chat.user_input_1:
         if chat.user_input_2:
-            if chat.user_input_3:
-                pass
-            else:
-                
+            pass
+            # if chat.user_input_3:
+            #     pass
+            # else:
+            #    try:
+            #        check_type = int(text.replace(' ', ''))
+            #        if check_type == 1:
+            #           pass 
+            #    except:
+            #        pass 
         else:
             try:
                 check_type =int(text.replace(' ', ''))
@@ -118,10 +124,20 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                 message = "Please Enter a Number:"
                 sendWhatsAppMessage(phonenumber, message)
     else:
-        chat.user_input_1 = text
-        chat.save()
-        message = menu_1()
-        sendWhatsAppMessage(phonenumber, message)
+        try:
+            check_type = int(text.replace(' ',''))
+            if check_type == 1:
+                chat.user_input_1 = text
+                chat.save()
+                message = menu_1()
+                sendWhatsAppMessage(phonenumber, message)
+            else:
+                message = "Try Again! Please Enter a Number:"
+                sendWhatsAppMessage(phonenumber, message)
+        except:
+            message = "Try Again! Please Enter a Number:"
+            sendWhatsAppMessage(phonenumber, message)
+        
 
 
 
