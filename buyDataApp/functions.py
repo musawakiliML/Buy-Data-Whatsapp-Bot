@@ -88,24 +88,31 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                         if chat.user_input_number:
                             if chat.user_input_5:
                                 if chat.user_input_6:
-                                    pass
+                                    if text in quit_bot:
+                                            user = User.objects.get(username=phoneid)
+                                            user.delete()
+                                            message = menu_quit()
+                                            sendWhatsAppMessage(phonenumber, message)
                                 else:
                                     try:
                                         check_type = int(text.replace(' ',''))
                                         if check_type == 1:
                                             chat.user_input_6 = text
                                             chat.save()
-                                            amount = chat.amout.split("₦")[1]
+                                            amount = chat.amount.split("₦")[1]
+                                            print(amount)
 
                                             # Initialize Transaction
-                                            transactionReference = init_transaction(amount)
+                                            transaction_reference = init_transaction(amount)
+                                            print(transaction_reference)
 
                                             # Get Bank Transfer Details
-                                            bankTransferDetails = init_bank_transfer(transactionReference)
-                                            account_number = bankTransferDetails['Account Number']
-                                            account_name = bankTransferDetails['Account Name']
-                                            bank_name = bankTransferDetails['Bank Name']
-                                            message = menu_9(chat.amount, 
+                                            bank_transfer_details = init_bank_transfer(transaction_reference)
+                                            print(bank_transfer_details)
+                                            account_number = bank_transfer_details['Account Number']
+                                            account_name = bank_transfer_details['Account Name']
+                                            bank_name = bank_transfer_details['Bank Name']
+                                            message = menu_9(chat.amount,
                                                              account_name, account_number, bank_name)
                                             sendWhatsAppMessage(phonenumber, message)
 
@@ -113,28 +120,24 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
 
                                             while True:
                                                 transaction_status = check_transaction_status(
-                                                    transactionReference)
-                                                # print(transaction_status['message'])
+                                                    transaction_reference)
+                                                print(transaction_status['message'])
 
                                                 if transaction_status['message'] == "Successfull":
                                                     payment_message = verify_payment(
                                                         chat.session_id)
                                                     order_message = verify_send_order(
-                                                        session.user_input_2, session.amount, session.user_input_number)
+                                                        chat.user_input_2, chat.amount, chat.user_input_number)
 
-                                                    if session.user_input_2 == "1":
+                                                    if chat.user_input_2 == "1":
                                                         network_id = 4
-                                                    elif session.user_input_2 == "2":
+                                                    elif chat.user_input_2 == "2":
                                                         network_id = 1
-                                                    elif session.user_input_2 == "3":
+                                                    elif chat.user_input_2 == "3":
                                                         network_id = 2
-                                                    elif session.user_input_2 == "4":
+                                                    elif chat.user_input_2 == "4":
                                                         network_id = 3
-
-                                                    if session.user_input_3 == "1":
-                                                        if session.user_input_4 == "1":
-                                                            plan_id = 215
-
+                                            
                                                     sendWhatsAppMessage(
                                                         phonenumber, payment_message)
                                                     
@@ -152,7 +155,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                                    # Buying Data
 
                                                     buy_data_response = buy_data(
-                                                        1, session.user_input_number, 6)
+                                                        network_id, chat.user_input_number, 6)
 
                                                     # print(buy_data_response)
 
@@ -185,7 +188,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                                         data_bundle.save()
                                                         message = menu_17()
                                                         sendWhatsAppMessage(
-                                                            from_id, message)
+                                                            phonenumber, message)
                                                         
                                                         user = User.objects.get(username=phoneid)
                                                         user.delete()
@@ -206,7 +209,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                             message = menu_quit()
                                             sendWhatsAppMessage(phonenumber, message)
                                         else:
-                                            message = "Please Enter a valid Input:"
+                                            message = "Please Enter a valid Input: this"
                                             sendWhatsAppMessage(phonenumber, message)
                             else:
                                 try:

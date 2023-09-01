@@ -74,3 +74,7 @@ def check_transaction_status(transactionReference: str):
 # wallet_balance = reserve.get_wallet_balance(credentials=merchant_credential.credentials())
 
 # print(wallet_balance)
+
+
+# test = init_transaction("100")
+# print(test)
