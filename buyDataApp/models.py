@@ -31,7 +31,7 @@ class UserProfile(models.Model):
 class UserSessionData(models.Model):
     session_id = models.CharField(max_length=20, blank=True)
     username = models.CharField(max_length=30, blank=True)
-    # entry_message = models.CharField(max_length=10, blank=True)
+    entry_message = models.CharField(max_length=10, blank=True)
     user_input_1 = models.CharField(max_length=10, blank=True)
     user_input_2 = models.CharField(max_length=10, blank=True)
     user_input_3 = models.CharField(max_length=10, blank=True)
@@ -39,8 +39,9 @@ class UserSessionData(models.Model):
     user_input_5 = models.CharField(max_length=10, blank=True)
     user_input_6 = models.CharField(max_length=10, blank=True)
     user_input_number = models.CharField(max_length=10, blank=True)
-    last_input = models.CharField(max_length=10, blank=True)
-    last_menu = models.CharField(max_length=200, blank=True)
+    # last_input = models.CharField(max_length=10, blank=True)
+    # last_menu = models.CharField(max_length=200, blank=True)
+    data_bundle = models.CharField(max_length=10, blank=True)
     amount = models.CharField(max_length=10, blank=True)
     networks = models.CharField(max_length=10, blank=True)
     order_id = models.CharField(max_length=50, blank=True)
@@ -71,12 +72,13 @@ class UserSessionData(models.Model):
 class DataBundle(models.Model):
     user_profile = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
     service = models.CharField(max_length=10, blank=True)
-    network_type = models.CharField(max_length=10, blank=True)
-    bundle_type = models.CharField(max_length=10, blank=True)
+    # network_type = models.CharField(max_length=10, blank=True)
+    network_bundle_type = models.CharField(max_length=10, blank=True)
     bundle_amount = models.CharField(max_length=10, blank=True)
     phone_number = models.CharField(max_length=10, blank=True)
     payment_method = models.CharField(max_length=10, blank=True)
-    confirmation = models.CharField(max_length=10, blank=True)
+    payment_confirmation = models.CharField(max_length=10, blank=True)
+    data_confirmation = models.CharField(max_length=10, blank=True)
 
 
     # Utility Variables
