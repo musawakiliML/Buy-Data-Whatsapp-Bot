@@ -146,7 +146,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                                         bundle_amount = chat.amount,
                                                         phone_number = chat.user_input_number,
                                                         payment_method = chat.payment_mode,
-                                                        confirmation = transaction_status['message']
+                                                        payment_confirmation = transaction_status['message']
                                                     )
 
                                                    # Buying Data
@@ -165,7 +165,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                                     elif buy_data_response["Status"] == "successful":
                                                         data_bundle.data_confirmation = "Data Transfer! Successfull"
                                                         data_bundle.save()
-                                                        
+
                                                         sendWhatsAppMessage(
                                                             phonenumber, order_message)
                                                         
