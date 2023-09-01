@@ -8,7 +8,7 @@
 from emoji import emojize
 
 def bot_opening_response(opening: str, profile_name: str):
-    bot_reply = f"{opening}! {profile_name} Nice to Meet You., \nI'm Jauro Data Bot {emojize(':robot:', language='alias')}. I Can Help you with the following:\n{emojize(':one:', language='alias')} Buy DATA \n{emojize(':two:', language='alias')} Buy Airtime \n{emojize(':three:', language='alias')} Chat With An Agent \n\nTo get Started, Reply with either 1, 2 or 3 based on your preference.\n\nYou can close this session by replying this with 'Q' or 'Quit'"
+    bot_reply = f"{opening}! {profile_name} Nice to Meet You, \nI'm Jauro Data Bot {emojize(':robot:', language='alias')}. I Can Help you with the following:\n{emojize(':one:', language='alias')} Buy DATA \n{emojize(':two:', language='alias')} Buy Airtime \n{emojize(':three:', language='alias')} Chat With An Agent \n\nTo get Started, Reply with either 1, 2 or 3 based on your preference.\n\nYou can close this session by replying this with 'Q' or 'Quit'"
     
     return bot_reply
 

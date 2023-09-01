@@ -82,6 +82,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
         if text in opening:
             message = bot_opening_response(opening_msg, profilename)
             sendWhatsAppMessage(phonenumber, message)
+            
     if chat.user_input_1:
         if chat.user_input_2:
             pass

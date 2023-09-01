@@ -46,7 +46,7 @@ class UserSessionData(models.Model):
     order_id = models.CharField(max_length=50, blank=True)
     payment_mode = models.CharField(max_length=50, blank=True)
 
-    user_profile = models.ForeignKey(UserProfile, on_delete=
+    user_profile = models.ForeignKey(UserProfile, null=True, on_delete=
     models.CASCADE)
 
     # Utility Variables
