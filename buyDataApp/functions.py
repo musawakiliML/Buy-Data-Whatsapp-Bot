@@ -162,6 +162,12 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                                         message = menu_17()
                                                         sendWhatsAppMessage(
                                                             phonenumber, message)
+                                                        
+                                                        user = User.objects.get(username=phoneid)
+                                                        user.delete()
+                                                        message = menu_quit()
+                                                        sendWhatsAppMessage(phonenumber, message)
+                                                        
                                                     elif buy_data_response["Status"] == "successful":
                                                         data_bundle.data_confirmation = "Data Transfer! Successfull"
                                                         data_bundle.save()
@@ -169,12 +175,22 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                                         sendWhatsAppMessage(
                                                             phonenumber, order_message)
                                                         
+                                                        user = User.objects.get(username=phoneid)
+                                                        user.delete()
+                                                        message = menu_quit()
+                                                        sendWhatsAppMessage(phonenumber, message)
+                                                        
                                                     elif buy_data_response['Status'] == "failed":
                                                         data_bundle.data_confirmation = "Error Processing Data Transfer!"
                                                         data_bundle.save()
                                                         message = menu_17()
                                                         sendWhatsAppMessage(
                                                             from_id, message)
+                                                        
+                                                        user = User.objects.get(username=phoneid)
+                                                        user.delete()
+                                                        message = menu_quit()
+                                                        sendWhatsAppMessage(phonenumber, message)
                                         elif check_type == 2:
                                             user = User.objects.get(username=phoneid)
                                             user.delete()
