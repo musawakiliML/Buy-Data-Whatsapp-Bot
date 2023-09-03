@@ -28,18 +28,6 @@ def sendWhatsAppMessage(phone_number, message):
     ans = response.json()
     return ans
 
-
-def verify_payment(user):
-    order_id = uuid.uuid1()
-    user_session = UserSessionData.objects.get(session_id=user)
-    user_session.order_id = order_id
-    user_session.save()
-
-    message = menu_15()
-
-    return message
-
-
 def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
     # Check if chat session exists
     try:
@@ -68,7 +56,8 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
         chat = UserSessionData.objects.create(
             user_profile=user_profile,
             session_id=phoneid,
-            username=profilename)
+            username=profilename,
+            phone_number=phonenumber)
 
         # Welcome Message
         opening = ['hi', 'Hi', 'Hello', 'Hello', 'Hey', 'hey']
@@ -104,6 +93,10 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
 
                                             # Initialize Transaction
                                             transaction_reference = init_transaction(amount)
+
+                                            # Save Transaction reference
+                                            chat.transaction_reference = transaction_reference
+                                            chat.save()
                                             # print(transaction_reference)
 
                                             # Get Bank Transfer Details
@@ -125,7 +118,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                         else:
                                             message = "Try Again! Please Enter a valid Input:"
                                             sendWhatsAppMessage(phonenumber, message)
-                                            
+
                                     except:
                                         if text in quit_bot:
                                             user = User.objects.get(username=phoneid)

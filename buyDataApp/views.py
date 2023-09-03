@@ -4,20 +4,27 @@ from django.http import JsonResponse, HttpResponse
 import json
 import random
 
+import os
+import hmac
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
+
+import hashlib
+
 from .models import *
+from .payment_hook import verify_payment
 from .functions import *
 from .messages import *
 from .wallet_funcs import *
 from .data_funcs import *
 # Create your views here.
 
-def home(request):
-    session = UserSessionData.objects.all()
-    session.delete()
-    context = {
 
-    }
-    return render(request, 'index.html', context)
+your_secret_key = "H53RLD7CHE7LFCQDFSWMXWFRS47RZZD2"  # Your Monnify Secret key
+monnify_ip = "35.242.133.146"  # Monnify IP address which is: 35.242.133.146
+
 
 @csrf_exempt
 def whatsAppWebhook(request):
@@ -54,265 +61,90 @@ def whatsAppWebhook(request):
 
                         handle_whatsapp_chat(from_id, text, profile_name, phone_id)
 
-                        # # phone_number_to = "2348102778677"
-                        # opening = ['hi', 'Hi', 'Hello', 'Hello', 'Hey', 'hey']
-                        # quit_bot = ['q', 'Q', 'Quit', 'quit', 'QUIT']
-                        # opening_msg = random.choice(opening).upper()
-                        
-                        # if text in quit_bot:
-                        #     check_session = UserSessionData.objects.all()
-                        #     message = menu_quit
-                        #     sendWhatsAppMessage(from_id, message)
-
-                        #     if check_session:
-                        #         check_session.delete()
-
-                        # if text in opening:
-                        #     # Initialize Database and start a session
-                        #     user_session = UserSessionData(
-                        #         session_id=from_id, username=profile_name, entry_message=text)
-                        #     user_session.save()
-                        #     message = bot_opening_response(
-                        #         opening_msg, profile_name)
-                        #     # session['menu_1'] = message
-                        #     # print(message)
-                        #     sendWhatsAppMessage(from_id, message)
-                        #     # print(check)
-                        # if text:
-                        #     # Get User Session
-                        #     session = UserSessionData.objects.get(
-                        #         session_id=from_id)
-                        #     if "1" in text and not session.last_input:
-                        #         session.user_input_1 = text
-                        #         session.save()
-                        #         message = menu_1()
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "1" in text and session.last_input == "1" and "Networks" in session.last_menu:
-                        #         session.user_input_2 = text
-                        #         session.save()
-                        #         message = menu_4(text)
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.networks = "Airtel"
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "1" in text and session.last_input == "1" and "Data Type" in session.last_menu:
-                        #         session.user_input_3 = text
-                        #         session.save()
-                        #         message = menu_5_airtel_cg()
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "2" in text and session.last_input == "1" and "Networks" in session.last_menu:
-                        #         session.user_input_2 = text
-                        #         session.save()
-                        #         message = menu_4(text)
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.networks = "MTN"
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "1" in text and session.last_input == "2" and "Data Type" in session.last_menu:
-                        #         session.user_input_3 = text
-                        #         session.save()
-                        #         message = menu_mtn_sme()
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-                        #     elif "2" in text and session.last_input == "2" and "Data Type" in session.last_menu:
-                        #         session.user_input_3 = text
-                        #         session.save()
-                        #         message = menu_mtn_cg()
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "3" in text and session.last_input == "1" and "Networks" in session.last_menu:
-                        #         session.user_input_2 = text
-                        #         session.save()
-                        #         message = menu_4(text)
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.networks = "GLO"
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "1" in text and session.last_input == "3" and "Data Type" in session.last_menu:
-                        #         session.user_input_3 = text
-                        #         session.save()
-                        #         message = menu_glo_cg()
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "4" in text and session.last_input == "1" and "Networks" in session.last_menu:
-                        #         session.user_input_2 = text
-                        #         session.save()
-                        #         message = menu_4(text)
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.networks = "9MOBILE"
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "1" in text and session.last_input == "4" and "Data Type" in session.last_menu:
-                        #         session.user_input_3 = text
-                        #         session.save()
-                        #         message = menu_9mobile_sme()
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif "1" in text and session.last_input == "1" and "Data amount" in session.last_menu:
-                        #         session.user_input_4 = text
-                        #         session.save()
-                        #         message = menu_6()
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.amount = "200"
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-                        #     elif session.last_input == "1" and "mobile number" in session.last_menu:
-                        #         session.user_input_number = text
-                        #         session.save()
-
-                        #         if not session.user_input_number.isdigit():
-                        #             message = "Please input a mobile number:"
-                        #             sendWhatsAppMessage(from_id, message)
-                        #         elif len(session.user_input_number) < 11:
-                        #             # print("hey")
-                        #             message = "Please input a mobile number with 11 digits"
-                        #             sendWhatsAppMessage(from_id, message)
-                        #         else:
-                        #             message = menu_7()
-                        #             sendWhatsAppMessage(from_id, message)
-
-                        #             session.last_input = text
-                        #             session.last_menu = message
-                        #             session.save()
-
-                        #     elif session.user_input_number and "choose payment mode" in session.last_menu:
-                        #         session.user_input_5 = text
-                        #         session.save()
-                        #         if text == "1":
-                        #             session.payment_mode = "Bank account transfer"
-                        #         else:
-                        #             session.payment_mode = "MTN airtime transfer"
-
-                        #         message = menu_8(
-                        #             session.networks, session.amount, session.user_input_number, session.payment_mode)
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #     elif session.user_input_5 == "1" and "preferred payment mode" in session.last_menu:
-                        #         session.user_input_6 = text
-                        #         session.save()
-
-                        #         # Initialize Transaction
-                        #         transactionReference = init_transaction(
-                        #             session.amount)
-
-                        #         # Get Bank Transfer Details
-                        #         bankTransferDetails = init_bank_transfer(
-                        #             transactionReference)
-                        #         message = f"Please send [{session.amount}] to:\nAccount number:{bankTransferDetails['Account Number']}\nAccount name:{bankTransferDetails['Account Name']}\nBank name:{bankTransferDetails['Bank Name']A}\nYour request would be processed automatically once we recieved your payment."
-                        #         # message =  menu_9(session.amount)
-
-                        #         sendWhatsAppMessage(from_id, message)
-
-                        #         session.last_input = text
-                        #         session.last_menu = message
-                        #         session.save()
-
-                        #         while True:
-                        #             transaction_status = check_transaction_status(
-                        #                 transactionReference)
-                        #             # print(transaction_status['message'])
-
-                        #             if transaction_status['message'] == "Successfull":
-                        #                 payment_message = verify_payment(
-                        #                     from_id)
-                        #                 order_message = verify_send_order(
-                        #                     session.user_input_2, session.amount, session.user_input_number)
-
-                        #                 if session.user_input_2 == "1":
-                        #                     network_id = 4
-                        #                 elif session.user_input_2 == "2":
-                        #                     network_id = 1
-                        #                 elif session.user_input_2 == "3":
-                        #                     network_id = 2
-                        #                 elif session.user_input_2 == "4":
-                        #                     network_id = 3
-
-                        #                 if session.user_input_3 == "1":
-                        #                     if session.user_input_4 == "1":
-                        #                         plan_id = 215
-
-                        #                 sendWhatsAppMessage(
-                        #                     from_id, payment_message)
-
-                        #                 # buy_data_response = buy_data(1, session.user_input_number, 6)
-                        #                 buy_data_response = buy_data(
-                        #                     1, session.user_input_number, 6)
-
-                        #                 print(buy_data_response)
-
-                        #                 if "error" in buy_data_response.keys():
-                        #                     message = f"Error Pls send a message to us @ 09012345678. To Solve your issue."
-                        #                     sendWhatsAppMessage(
-                        #                         from_id, message)
-                        #                 elif buy_data_response["Status"] == "successful":
-
-                        #                     sendWhatsAppMessage(
-                        #                         from_id, order_message)
-                        #                 elif buy_data_response['Status'] == "failed":
-                        #                     message = f"Error Pls send a message to us @ 09012345678. To Solve your issue."
-                        #                     sendWhatsAppMessage(
-                        #                         from_id, message)
-
-                        #                 session.delete()
-                        #                 break
-                        #             else:
-                        #                 continue
                     return HttpResponse("Success", status=200)
-                            # elif session.last_input == "yes" and "Account number" in session.last_menu:
                 except:
                     pass
         return HttpResponse("Success", status=200)
+
+# WebHook Validation
+
+def verify_hash(payload_in_bytes, monnify_hash):
+    """
+    Recieves the monnify payload in bytes and perform a SHA-512 hash
+    with your secret key which is also encoded in byte.
+    uses hmac.compare_digest rather than "=" sign as the former helps
+    to prevent timing attacks.
+    """
+    secret_key_bytes = your_secret_key.encode(
+        "utf-8"
+    )  # encodes your secret key as byte
+    your_hash_in_bytes = hmac.new(
+        secret_key_bytes, msg=payload_in_bytes, digestmod=hashlib.sha512
+    )
+    your_hash_in_hex = your_hash_in_bytes.hexdigest()  # Hexlify generated hash
+    return hmac.compare_digest(your_hash_in_hex, monnify_hash)
+
+def get_sender_ip(headers):
+    """
+    Get senders' IP address, by first checking if your API server
+    is behind a proxy by checking for HTTP_X_FORWARDED_FOR
+    if not gets sender actual IP address using REMOTE_ADDR
+    """
+
+    x_forwarded_for = headers.get("HTTP_X_FORWARDED_FOR")
+    if x_forwarded_for:
+        # in some cases this might be in the second index ie [1]
+        # depending on your hosting environment
+        return x_forwarded_for.split(",")[0]
+    else:
+        return headers.get("REMOTE_ADDR")
+
+def verify_monnify_webhook(payload_in_bytes, monnify_hash, headers):
+    """
+    The interface that does the verification by calling necessary functions.
+    Though everything has been tested to work well, but if you have issues
+    with this function returning False, you can remove the get_sender_ip
+    function to be sure that the verify_hash is working, then you can check
+    what header contains the IP address.
+    """
+
+    return get_sender_ip(headers) == monnify_ip and verify_hash(
+        payload_in_bytes, monnify_hash
+    )
+
+@api_view(["POST"])
+def process_webhook(request):
+    """
+    A function based view implementing the receipt of the webhook payload.
+    The webhook payload should be received as bytes rather than json
+    that would be converted to bytes.This is most likely one of the
+    cause for failed webhook verification.
+    After the webhook verification, you can get a json format of the byte
+    object by simply calling json.loads(payload_in_bytes)
+    """
+
+    payload_in_bytes = request.body
+    monnify_hash = request.META["HTTP_MONNIFY_SIGNATURE"]
+    confirmation = verify_monnify_webhook(payload_in_bytes, monnify_hash, request.META)
+    if confirmation is False:
+        return Response(
+            {"status": "failed", "msg": "Webhook does not appear to come from Monnify"},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    else:
+        """
+        if payload verification is successful, you can perform your necessary task,
+        but if your planned processing would take time, you should first return a 200 response and process your stuff in background.
+        """
+        
+        transaction_details = json.loads(payload_in_bytes)
+        #print(json.loads(payload_in_bytes))
+        transaction_reference = transaction_details['eventData']['transactionReference']
+        transaction_status = transaction_details['eventData']['paymentStatus']
+
+        verify_payment(transaction_reference, transaction_status)
+        
+        return Response(
+            {"status": "success", "msg": "Webhook received successfully"},
+            status=status.HTTP_200_OK,
+        )

@@ -26,11 +26,15 @@ class UserProfile(models.Model):
         
         self.last_updated = timezone.localtime(timezone.now())
         super(UserProfile, self).save(*args, **kwargs)
+    
+    def __str__(self):
+        return self.phone_number
 
 
 class UserSessionData(models.Model):
     session_id = models.CharField(max_length=20, blank=True)
     username = models.CharField(max_length=30, blank=True)
+    phone_number = models.CharField(max_length=20, blank=True)
     entry_message = models.CharField(max_length=10, blank=True)
     user_input_1 = models.CharField(max_length=10, blank=True)
     user_input_2 = models.CharField(max_length=10, blank=True)
@@ -46,6 +50,7 @@ class UserSessionData(models.Model):
     networks = models.CharField(max_length=10, blank=True)
     order_id = models.CharField(max_length=50, blank=True)
     payment_mode = models.CharField(max_length=50, blank=True)
+    transaction_reference = models.CharField(max_length=50, blank=True)
 
     user_profile = models.ForeignKey(UserProfile, null=True, on_delete=
     models.CASCADE)
@@ -64,7 +69,6 @@ class UserSessionData(models.Model):
         self.last_updated = timezone.localtime(timezone.now())
         super(UserSessionData, self).save(*args, **kwargs)
 
-    
     def __str__(self):
         return self.session_id
 
@@ -94,3 +98,6 @@ class DataBundle(models.Model):
         
         self.last_updated = timezone.localtime(timezone.now())
         super(DataBundle, self).save(*args, **kwargs)
+    
+    def __str__(self):
+        return self.phone_number
