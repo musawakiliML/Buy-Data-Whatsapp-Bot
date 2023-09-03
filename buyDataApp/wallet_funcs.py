@@ -38,7 +38,7 @@ def init_bank_transfer(transactionReference: str):
         }
         return bank_details
 
-def check_transaction_status(transactionReference: str):
+def check_transaction_status(transactionReference: str) -> str:
     
     transaction_status = reserve.get_transaction_status(credentials=merchant_credential.credentials(),transactionReference=transactionReference, token=token)
 
