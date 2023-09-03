@@ -7,17 +7,18 @@ from .data_funcs import *
 
 def payment_id(transaction_reference):
     order_id = uuid.uuid1()
+    order_id = order_id.replace('-','')
     user_session = UserSessionData.objects.get(transaction_reference=transaction_reference)
     user_session.order_id = order_id
     user_session.save()
-
-    message = menu_15(order_id)
+    formated_order_id = "*" + order_id + "*"
+    message = menu_15(formated_order_id)
 
     return message
 
 def verify_payment(transaction_reference, transaction_status):
 
-   chat_payment_reference = UserSessionData.objects.get(transaction_status=transaction_reference)
+   chat_payment_reference = UserSessionData.objects.get(transaction_reference=transaction_reference)
 
    if transaction_status == "PAID":
       payment_message = payment_id(transaction_reference)

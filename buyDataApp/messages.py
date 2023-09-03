@@ -1,14 +1,8 @@
-# Messages Templates and functions
-
-# bot_responses = {
-#     'menu_1':f"{opening}! {profile_name}, \nWelcome Jauro Data Bot. \nI Can Help you with the following:\n[1] Buy DATA \n[2] Buy Airtime \n[3] Chat With An Agent \n\nTo get Started, Reply with either 1 or 2 based on your preference.\n\nYou can close this session by replying this with 'Q' or 'Quit'",
-#     'menu_2':f"Select the Networks:\n[1] AIRTEL \n[2] MTN \n[3] GLO \n[4] 9MOBILE \n\nReply with a number of the network. 1, 2 or 3.",
-#     "menu_3": f"Select the Data Type You want to buy:\n[1] SME \n[2] CORPORATE GIFTING \n[3] GIFTING \n\n Reply with a number."
-# }
 from emoji import emojize
+from termcolor import colored
 
 def bot_opening_response(opening: str, profile_name: str):
-    bot_reply = f"{opening}! {profile_name} Nice to Meet You, \nI'm Jauro Data Bot {emojize(':robot:', language='alias')}. I Can Help you with the following:\n\n{emojize(':one:', language='alias')} Buy DATA \n{emojize(':two:', language='alias')} Buy Airtime \n{emojize(':three:', language='alias')} Chat With An Agent \n\nTo get Started, Reply with either 1, 2 or 3 based on your preference.\n\nYou can close this session by replying this with 'Q' or 'Quit'"
+    bot_reply = f"{opening}! {profile_name} Nice to Meet You, \nI'm Jauro Data Bot {emojize(':robot:', language='alias')}. I Can Help you with the following:\n\n{emojize(':one:', language='alias')} *Buy DATA* \n{emojize(':two:', language='alias')} *Buy Airtime* \n{emojize(':three:', language='alias')} *Chat With An Agent* \n\nTo get Started, Reply with either 1, 2 or 3 based on your preference.\n\nYou can close this session by replying this with 'Q' or 'Quit'"
     
     return bot_reply
 
@@ -17,7 +11,7 @@ def menu_1():
     '''
     [1] Buy DATA Menu
     '''
-    bot_reply = f"Select the Networks:\n\n{emojize(':one:', language='alias')} AIRTEL \n{emojize(':two:', language='alias')} MTN \n{emojize(':three:', language='alias')} GLO \n{emojize(':four:', language='alias')} 9MOBILE \n\n Reply with number of the network. 1,2 or 3."
+    bot_reply = f"Select the Networks:\n\n{emojize(':one:', language='alias')} *AIRTEL* \n{emojize(':two:', language='alias')} *MTN* \n{emojize(':three:', language='alias')} *GLO* \n{emojize(':four:', language='alias')} *9MOBILE* \n\n Reply with number of the network. 1,2 or 3."
     
     return bot_reply
 
@@ -42,13 +36,13 @@ def menu_4(input):
         Data Menu
     '''
     if input == "1":
-        bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} CORPORATE GIFTING"
+        bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} *CORPORATE GIFTING*"
     elif input == "2":
-       bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} SME \n {emojize(':two:', language='alias')} CORPORATE GIFTING"
+       bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} *SME* \n {emojize(':two:', language='alias')} *CORPORATE GIFTING*"
     elif input == "3":
-        bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} CORPORATE GIFTING"
+        bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} *CORPORATE GIFTING*"
     elif input == "4":
-        bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} SME"
+        bot_reply = f"Select the Data Type You want to buy:\n\n {emojize(':one:', language='alias')} *SME*"
     return bot_reply
 
 def menu_5_airtel_cg():
@@ -83,7 +77,7 @@ def menu_6():
     return bot_reply
 
 def menu_7():
-    bot_reply = f"Please choose payment mode\n\n{emojize(':one:', language='alias')} Bank account transfer\n{emojize(':two:', language='alias')} MTN airtime transfer\n\nPlease reply with either 1 or 2 according\nto the payment mode of your preference."
+    bot_reply = f"Please choose payment mode\n\n{emojize(':one:', language='alias')} *Bank Account Transfer*\n{emojize(':two:', language='alias')} *MTN Airtime Transfer*\n\nPlease reply with either 1 or 2 according\nto the payment mode of your preference."
     return bot_reply
 
 def menu_8(network, amount, phone_number, payment_mode, data_bundle):

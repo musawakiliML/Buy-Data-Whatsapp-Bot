@@ -3,3 +3,6 @@ data = {'eventData': {'product': {'reference': '"e72c8c1a-4aa6-11ee-bdbc-38c9860
 print(data['eventData']['transactionReference'])
 print(data['eventData']['paymentStatus'])
 
+
+print("11ff9f4c-4aaf-11ee-be56-0242ac120002".replace('-', ''))
+
