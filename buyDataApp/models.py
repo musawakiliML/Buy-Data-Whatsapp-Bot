@@ -7,7 +7,6 @@ import os
 
 # Create your models here.
 
-
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     phone_number = models.CharField(max_length=20, blank=True)
@@ -43,7 +42,7 @@ class UserSessionData(models.Model):
     user_input_5 = models.CharField(max_length=10, blank=True)
     user_input_6 = models.CharField(max_length=10, blank=True)
     user_input_number = models.CharField(max_length=10, blank=True)
-    # last_input = models.CharField(max_length=10, blank=True)
+    data_id = models.CharField(max_length=10, blank=True)
     # last_menu = models.CharField(max_length=200, blank=True)
     data_bundle = models.CharField(max_length=10, blank=True)
     amount = models.CharField(max_length=10, blank=True)

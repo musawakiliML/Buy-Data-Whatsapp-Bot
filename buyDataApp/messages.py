@@ -1,5 +1,4 @@
 from emoji import emojize
-from termcolor import colored
 
 def bot_opening_response(opening: str, profile_name: str):
     bot_reply = f"{opening}! {profile_name} Nice to Meet You, \nI'm Jauro Data Bot {emojize(':robot:', language='alias')}. I Can Help you with the following:\n\n{emojize(':one:', language='alias')} *Buy DATA* \n{emojize(':two:', language='alias')} *Buy Airtime* \n{emojize(':three:', language='alias')} *Chat With An Agent* \n\nTo get Started, Reply with either 1, 2 or 3 based on your preference.\n\nYou can close this session by replying this with 'Q' or 'Quit'"
@@ -105,7 +104,7 @@ def menu_17():
     return bot_reply
 
 def verify_send_order(network_id: str, amount: str, phone_number: str):
-    
+
     if network_id == "1":
         message = f"{amount} has been delivered successfully 🎉 to {phone_number}.\n Dial *140# to check data balance."
     elif network_id == "2":

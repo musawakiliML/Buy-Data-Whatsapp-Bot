@@ -184,6 +184,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "100 MB"
                                 chat.amount = "₦70"
+                                chat.data_id = "230"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -191,6 +192,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "300 MB"
                                 chat.amount = "₦150"
+                                chat.data_id = "231"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -198,6 +200,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "500 MB"
                                 chat.amount = "₦180"
+                                chat.data_id = "215"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -205,6 +208,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "1 GB"
                                 chat.amount = "₦300"
+                                chat.data_id = "214"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -212,6 +216,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "2 GB"
                                 chat.amount = "₦600"
+                                chat.data_id = "216"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -219,6 +224,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "5 GB"
                                 chat.amount = "₦1400"
+                                chat.data_id = "217"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -226,6 +232,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "10 GB"
                                 chat.amount = "₦2800"
+                                chat.data_id = "229"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -233,6 +240,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "15 GB"
                                 chat.amount = "₦3950"
+                                chat.data_id = "233"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -240,6 +248,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "20 GB"
                                 chat.amount = "₦5300"
+                                chat.data_id = "232"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -249,7 +258,8 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                             elif check_type == 1 and chat.user_input_2 == "2" and chat.user_input_3 == "1":
                                 chat.user_input_4 = text
                                 chat.data_bundle = "500 MB"
-                                chat.amount = "₦130"
+                                chat.amount = "₦150"
+                                chat.data_id = "6"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -257,6 +267,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "1 GB"
                                 chat.amount = "₦280"
+                                chat.data_id = "7"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -264,6 +275,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "2 GB"
                                 chat.amount = "₦550"
+                                chat.data_id = "8"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -271,6 +283,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "3 GB"
                                 chat.amount = "₦820"
+                                chat.data_id = "44"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -278,6 +291,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "5 GB"
                                 chat.amount = "₦1300"
+                                chat.data_id = "11"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -285,6 +299,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "10 GB"
                                 chat.amount = "₦2500"
+                                chat.data_id = "43"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -295,6 +310,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "500 MB"
                                 chat.amount = "₦150"
+                                chat.data_id = "209"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -302,6 +318,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "1 GB"
                                 chat.amount = "₦280"
+                                chat.data_id = "207"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -309,6 +326,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "2 GB"
                                 chat.amount = "₦570"
+                                chat.data_id = "208"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -316,6 +334,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "3 GB"
                                 chat.amount = "₦840"
+                                chat.data_id = "210"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -323,6 +342,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "5 GB"
                                 chat.amount = "₦1350"
+                                chat.data_id = "211"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -330,6 +350,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "10 GB"
                                 chat.amount = "₦2500"
+                                chat.data_id = "212"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -337,6 +358,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "15 GB"
                                 chat.amount = "₦3750"
+                                chat.data_id = "50"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -344,6 +366,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "20 GB"
                                 chat.amount = "₦5000"
+                                chat.data_id = "213"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -351,6 +374,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "40 GB"
                                 chat.amount = "₦10,000"
+                                chat.data_id = "51"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -361,6 +385,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "500 MB"
                                 chat.amount = "₦170"
+                                chat.data_id = "234"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -368,6 +393,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "1 GB"
                                 chat.amount = "₦300"
+                                chat.data_id = "235"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -375,6 +401,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "2 GB"
                                 chat.amount = "₦600"
+                                chat.data_id = "236"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -382,6 +409,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "3 GB"
                                 chat.amount = "₦850"
+                                chat.data_id = "237"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -389,6 +417,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "5 GB"
                                 chat.amount = "₦1400"
+                                chat.data_id = "238"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -396,6 +425,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "10 GB"
                                 chat.amount = "₦2750"
+                                chat.data_id = "239"
                                 chat.save()
                                 message = menu_6()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -406,6 +436,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "1.6 GB"
                                 chat.amount = "₦650"
+                                chat.data_id = "222"
                                 chat.save()
                                 message = menu_9mobile_sme()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -413,6 +444,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "2.3 GB"
                                 chat.amount = "₦850"
+                                chat.data_id = "223"
                                 chat.save()
                                 message = menu_9mobile_sme()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -420,6 +452,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "3.3 GB"
                                 chat.amount = "₦1250"
+                                chat.data_id = "224"
                                 chat.save()
                                 message = menu_9mobile_sme()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -427,6 +460,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "4.7 GB"
                                 chat.amount = "₦1700"
+                                chat.data_id = "225"
                                 chat.save()
                                 message = menu_9mobile_sme()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -434,6 +468,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "4.5 GB"
                                 chat.amount = "₦1800"
+                                chat.data_id = "226"
                                 chat.save()
                                 message = menu_9mobile_sme()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -441,6 +476,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "5 GB"
                                 chat.amount = "₦2200"
+                                chat.data_id = "227"
                                 chat.save()
                                 message = menu_9mobile_sme()
                                 sendWhatsAppMessage(phonenumber, message)
@@ -448,6 +484,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 chat.user_input_4 = text
                                 chat.data_bundle = "10 GB"
                                 chat.amount = "₦3400"
+                                chat.data_id = "228"
                                 chat.save()
                                 message = menu_9mobile_sme()
                                 sendWhatsAppMessage(phonenumber, message)
