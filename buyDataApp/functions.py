@@ -88,7 +88,7 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                             chat.user_input_6 = text
                                             chat.save()
                                             amount = chat.amount.split("₦")[1]
-                                            print(amount)
+                                            # print(amount)
 
                                             # Initialize Transaction
                                             transaction_reference = init_transaction(amount)
