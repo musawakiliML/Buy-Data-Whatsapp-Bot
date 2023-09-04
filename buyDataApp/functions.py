@@ -78,10 +78,9 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                             if chat.user_input_5:
                                 if chat.user_input_6:
                                     if text in quit_bot:
-                                            user = User.objects.get(username=phoneid)
-                                            user.delete()
                                             message = menu_quit()
                                             sendWhatsAppMessage(phonenumber, message)
+                                            chat.delete()
                                 else:
                                     try:
                                         check_type = int(text.replace(' ',''))
@@ -110,21 +109,18 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                             sendWhatsAppMessage(phonenumber, message)
 
                                         elif check_type == 2:
-                                            user = User.objects.get(username=phoneid)
-                                            user.delete()
                                             message = menu_quit()
                                             sendWhatsAppMessage(phonenumber, message)
-
+                                            chat.delete()
                                         else:
                                             message = "Try Again! Please Enter a valid Input:"
                                             sendWhatsAppMessage(phonenumber, message)
 
                                     except:
                                         if text in quit_bot:
-                                            user = User.objects.get(username=phoneid)
-                                            user.delete()
                                             message = menu_quit()
                                             sendWhatsAppMessage(phonenumber, message)
+                                            chat.delete()
                                         else:
                                             message = "Please Enter a valid Input: this"
                                             sendWhatsAppMessage(phonenumber, message)
@@ -147,10 +143,9 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                         sendWhatsAppMessage(phonenumber, message)
                                 except:
                                     if text in quit_bot:
-                                        user = User.objects.get(username=phoneid)
-                                        user.delete()
                                         message = menu_quit()
                                         sendWhatsAppMessage(phonenumber, message)
+                                        chat.delete()
                                     else:
                                         message = "Please Enter a valid Input:"
                                         sendWhatsAppMessage(phonenumber, message)
@@ -167,10 +162,9 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                     sendWhatsAppMessage(phonenumber, message)
                             except:
                                 if text in quit_bot:
-                                    user = User.objects.get(username=phoneid)
-                                    user.delete()
                                     message = menu_quit()
                                     sendWhatsAppMessage(phonenumber, message)
+                                    chat.delete()
                                 else:
                                     message = "Please Enter a valid Phone Number:"
                                     sendWhatsAppMessage(phonenumber, message)
@@ -494,10 +488,9 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                                 sendWhatsAppMessage(phonenumber, message)
                         except:
                             if text in quit_bot:
-                                user = User.objects.get(username=phoneid)
-                                user.delete()
                                 message = menu_quit()
                                 sendWhatsAppMessage(phonenumber, message)
+                                chat.delete()
                             else:
                                 message = "Please Enter a Number:"
                                 sendWhatsAppMessage(phonenumber, message)
@@ -539,10 +532,9 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                             sendWhatsAppMessage(phonenumber, message)
                     except:
                         if text in quit_bot:
-                            user = User.objects.get(username=phoneid)
-                            user.delete()
                             message = menu_quit()
                             sendWhatsAppMessage(phonenumber, message)
+                            chat.delete()
                         else:
                             message = "Please Enter a Number:"
                             sendWhatsAppMessage(phonenumber, message)           
@@ -574,10 +566,9 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                         sendWhatsAppMessage(phonenumber, message)
                 except:
                     if text in quit_bot:
-                        user = User.objects.get(username=phoneid)
-                        user.delete()
                         message = menu_quit()
                         sendWhatsAppMessage(phonenumber, message)
+                        chat.delete()
                     else:
                         message = "Please Enter a Number:"
                         sendWhatsAppMessage(phonenumber, message) 
@@ -594,10 +585,9 @@ def handle_whatsapp_chat(phonenumber, text, profilename, phoneid):
                     sendWhatsAppMessage(phonenumber, message)
             except:
                 if text in quit_bot:
-                    user = User.objects.get(username=phoneid)
-                    user.delete()
                     message = menu_quit()
                     sendWhatsAppMessage(phonenumber, message)
+                    chat.delete()
                 else:
                     message = "Please Enter a Number:"
                     sendWhatsAppMessage(phonenumber, message)

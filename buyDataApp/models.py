@@ -82,6 +82,7 @@ class DataBundle(models.Model):
     payment_method = models.CharField(max_length=10, blank=True)
     payment_confirmation = models.CharField(max_length=10, blank=True)
     data_confirmation = models.CharField(max_length=10, blank=True)
+    order_id = models.CharField(max_length=10, blank=True)
 
 
     # Utility Variables

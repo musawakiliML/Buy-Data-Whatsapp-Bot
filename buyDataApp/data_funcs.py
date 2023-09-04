@@ -5,6 +5,15 @@ import json
 def buy_data(network_id, phone_number, plan_id):
     
     url = "https://jaurodata.com/api/data/"
+
+    if network_id == "1":
+       network_id = 4
+    elif network_id == "2":
+       network_id = 1
+    elif network_id == "3":
+       network_id = 2
+    elif network_id == "4":
+       network_id = 3
     
     payload_data = {
         "network":network_id,
@@ -24,9 +33,16 @@ def buy_data(network_id, phone_number, plan_id):
     response = requests.request("POST", url, headers=headers, data=payload)
 
     #print(response.text)
-    r_dict = json.loads(response.text)
-    
-    return r_dict
+    response_dict = json.loads(response.text)
+
+    if "error" in response_dict.keys():
+       data_confirmation = "Failed"
+    elif response_dict["Status"] == "successful":
+       data_confirmation = "Successfull"
+    elif response_dict["Status"] == "failed":
+       data_confirmation = "Failed"
+
+    return data_confirmation
 
 # def buy_data(network_id, phone_number, plan_id):
     

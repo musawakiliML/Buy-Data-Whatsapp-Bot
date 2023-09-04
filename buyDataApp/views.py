@@ -14,7 +14,7 @@ from rest_framework import status
 import hashlib
 
 from .models import *
-from .payment_hook import verify_payment
+from .payment_hook import verify_payment_send_data
 from .functions import *
 from .messages import *
 from .wallet_funcs import *
@@ -142,8 +142,8 @@ def process_webhook(request):
         transaction_reference = transaction_details['eventData']['transactionReference']
         transaction_status = transaction_details['eventData']['paymentStatus']
 
-        verify_payment(transaction_reference, transaction_status)
-        
+        verify_payment_send_data(transaction_reference, transaction_status)
+
         return Response(
             {"status": "success", "msg": "Webhook received successfully"},
             status=status.HTTP_200_OK,
