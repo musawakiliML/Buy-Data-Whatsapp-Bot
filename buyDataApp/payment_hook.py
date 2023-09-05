@@ -7,6 +7,7 @@ from .data_funcs import *
 def verify_payment_send_data(transaction_reference, transaction_status):
 
    chat_payment_reference = UserSessionData.objects.get(transaction_reference=transaction_reference)
+   print(transaction_status)
 
    # Creating order id
    order_id = str(uuid.uuid1())
@@ -64,7 +65,9 @@ def verify_payment_send_data(transaction_reference, transaction_status):
 
          message = menu_quit()
          sendWhatsAppMessage(chat_payment_reference.phone_number, message)
-
       chat_payment_reference.delete()
-         
+   elif transaction_status == "FAILED":
+      message = failed_order()
+      sendWhatsAppMessage(chat_payment_reference.phone_number, message)
+     
    return True

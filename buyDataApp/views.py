@@ -133,16 +133,21 @@ def process_webhook(request):
         )
     else:
         """
-        if payload verification is successful, you can perform your necessary task,
-        but if your planned processing would take time, you should first return a 200 response and process your stuff in background.
+        if payload verification is successful, you can perform your necessary task, but if your planned processing would take time, you should first return a 200 response and process your stuff in background.
         """
         
         transaction_details = json.loads(payload_in_bytes)
         #print(json.loads(payload_in_bytes))
-        transaction_reference = transaction_details['eventData']['transactionReference']
-        transaction_status = transaction_details['eventData']['paymentStatus']
 
-        verify_payment_send_data(transaction_reference, transaction_status)
+        if transaction_details['eventType'] == "SUCCESSFUL_TRANSACTION":
+            transaction_reference = transaction_details['eventData']['transactionReference']
+            transaction_status = transaction_details['eventData']['paymentStatus']
+
+            verify_payment_send_data(transaction_reference, transaction_status)
+        elif transaction_details['eventType'] == "REJECTED_PAYMENT":
+            transaction_reference = transaction_details['eventData']['transactionReference']
+            transaction_status = "FAILED"
+            verify_payment_send_data(transaction_reference, transaction_status)
 
         return Response(
             {"status": "success", "msg": "Webhook received successfully"},

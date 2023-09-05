@@ -6,3 +6,38 @@ print(data['eventData']['paymentStatus'])
 
 print("11ff9f4c-4aaf-11ee-be56-0242ac120002".replace('-', ''))
 
+data_1 = {
+  "eventData": {
+    "metaData": {"name":"Marvelous","age":"90"},
+    "product": {
+      "reference": "MNFY|PAYREF|GENERATED|1687798434397393735",
+      "type": "WEB_SDK"
+    },
+    "amount": 100,
+    "paymentSourceInformation": {
+      "bankCode": "50515",
+      "amountPaid": 40,
+      "accountName": "MARVELOUS BENJI",
+      "sessionId": "090405230626180003067844645188",
+      "accountNumber": "5141901487"
+    },
+    "transactionReference": "MNFY|85|20230626175354|041855",
+    "created_on": "2023-06-26 17:53:55.0",
+    "paymentReference": "MNFY|PAYREF|GENERATED|1687798434397393735",
+    "paymentRejectionInformation": {
+      "bankCode": "035",
+      "destinationAccountNumber": "7023576853",
+      "bankName": "Wema bank",
+      "rejectionReason": "UNDER_PAYMENT",
+      "expectedAmount": 100
+    },
+    "paymentDescription": "lets pay",
+    "customer": {
+      "name": "Marvelous Benji",
+      "email": "benji71@gmail.com"
+    }
+  },
+  "eventType": "REJECTED_PAYMENT"
+}
+print(data_1['eventType'])
+

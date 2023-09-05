@@ -103,6 +103,10 @@ def menu_17():
     bot_reply = f"❌ Error Pls send a message to us with your Order Id @ 09012345678. To Solve your issue."
     return bot_reply
 
+def failed_order():
+    bot_reply = f"❌ Error Payment failed pls try again! We Couldnt process your payment.!!!! You Can try again."
+    return bot_reply
+
 def verify_send_order(network_id: str, amount: str, phone_number: str):
 
     if network_id == "1":
