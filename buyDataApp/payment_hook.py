@@ -3,6 +3,7 @@ from .models import UserSessionData, DataBundle, UserProfile
 from .wallet_funcs import *
 from .functions import *
 from .data_funcs import *
+from .messages import *
 
 def verify_payment_send_data(transaction_reference, transaction_status):
 
