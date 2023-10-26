@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-b@xx!v_wm(*-&l$b!bm^2h-rh&#w6#1din16tu**jtib5xz_2e'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
 
@@ -80,8 +80,14 @@ WSGI_APPLICATION = 'buydatabot.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # 'ENGINE': 'django.db.backends.sqlite3',
+        # 'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'jaurodata', 
+        'USER': 'jaurodata',
+        'PASSWORD': '15k1qbgUumVNlkiO21j7FRzpdK84miEL',
+        'HOST': 'dpg-cker9amdkmrc73f05u2g-a.oregon-postgres.render.com', 
+        'PORT': '5432',
     }
 }
 
@@ -132,4 +138,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 WHATSAPP_URL = 'https://graph.facebook.com/v15.0/100753659532289/messages'
-WHATSAPP_TOKEN = 'Bearer EAATP7JhXw68BO8v8QDK1EO3CICYuR3CQZCXwCJVlDJRJvwzf5XSavTny9Hl0z7IZCX9fxDhM5a02xWYVkykLqXwziUChMf2qrF3LZCas3rZCrEc2ad1ozeHHsk3Oh7uTF6368Ftb7ZB6JsSVxrnRtq3upzZCwoTXAAHd8k2k6vBN5oObVjkVBvWtnZC8snyBGWyz1xed38bM8XecbgoAdgZD'
+WHATSAPP_TOKEN = 'Bearer EAATP7JhXw68BO5XZByu0lUhGCyTh2GCCODr2JHdMtjnVcvZCZAhA2GziaACL11WPshUBoM5ag6gAnraJUZCONFpWZC8ROeLUKLaVZCApZB728lJsnEt3kppochzQ1YJGZAEJkOUZCF3bZAedx19EB3OMS4GEXCqDlPCrXNFfmB62EmaiOujUklnMJnyNpCrnPDkGkv'

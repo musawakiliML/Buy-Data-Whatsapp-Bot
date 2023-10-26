@@ -25,6 +25,8 @@ from .data_funcs import *
 your_secret_key = "H53RLD7CHE7LFCQDFSWMXWFRS47RZZD2"  # Your Monnify Secret key
 monnify_ip = "35.242.133.146"  # Monnify IP address which is: 35.242.133.146
 
+def home(request):
+    return HttpResponse('Welcome to Jauro data!')
 
 @csrf_exempt
 def whatsAppWebhook(request):
